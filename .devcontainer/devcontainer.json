@@ -1,0 +1,57 @@
+{
+  "name": "mosaic-dev",
+  "dockerComposeFile": [
+    "docker-compose.yml"
+  ],
+  "service": "developer-environment",
+  "shutdownAction": "stopCompose",
+  "workspaceFolder": "/workspace",
+  "postCreateCommand": "yarn install -y",
+  "containerEnv": {
+    "DEV_CONTAINER": "1",
+    "WORKSPACE_DIRECTORY": "${containerWorkspaceFolder}"
+  },
+  "forwardPorts": [
+    8123
+  ],
+  "portsAttributes": {
+    "8123": {
+      "label": "Homeassistant",
+      "onAutoForward": "ignore"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "runem.lit-plugin",
+        "yeion7.styled-global-variables-autocomplete"
+      ],
+      "settings": {
+        "files.eol": "\n",
+        "editor.tabSize": 2,
+        "editor.formatOnPaste": false,
+        "editor.formatOnSave": true,
+        "editor.formatOnType": true,
+        "editor.rulers": [
+          {
+            "column": 80
+          },
+          {
+            "column": 100
+          }
+        ],
+        "[javascript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[typescript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "files.trimTrailingWhitespace": true,
+        "terminal.integrated.shell.linux": "/usr/bin/zsh",
+        "workbench.startupEditor": "none"
+      }
+    }
+  }
+}

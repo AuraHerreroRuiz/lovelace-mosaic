@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+# Home Assistant test config
+test_frontend_config
+
+# Devcontainer / Docker runtime artifacts
+.devcontainer/*.log
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Coverage
+coverage/

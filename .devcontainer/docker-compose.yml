@@ -1,0 +1,17 @@
+services:
+  developer-environment:
+    image: mcr.microsoft.com/devcontainers/typescript-node:22
+    command: sleep infinity
+    network_mode: service:test-frontend
+    depends_on:
+      - test-frontend
+    volumes:
+      - ..:/workspace
+  test-frontend:
+    build:
+      dockerfile: ./test_ha.containerfile
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Amsterdam
+    volumes:
+      - ../test_frontend_config:/config
