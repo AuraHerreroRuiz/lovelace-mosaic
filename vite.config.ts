@@ -1,24 +1,33 @@
+import browserslistToEsbuild from "browserslist-to-esbuild";
 import { defineConfig } from "vite";
 
 export default defineConfig({
   build: {
+    target: browserslistToEsbuild(),
+    minify: "terser",
     lib: {
-      entry: "src/main.ts",
-      name: "mosaic",
-      fileName: "mosaic",
+      entry: "src/mosaic.ts",
+      formats: ["es"],
+      fileName: () => "mosaic.js",
     },
-    outDir: "dist",
     rollupOptions: {
       output: {
-        format: "es",
-        entryFileNames: "mosaic.js",
+        codeSplitting: false,
+      },
+      onwarn(warning, warn) {
+        if (
+          warning.code === "CIRCULAR_DEPENDENCY" &&
+          warning.ids?.some((id) => id.includes("node_modules/culori"))
+        ) {
+          return;
+        }
+        warn(warning);
       },
     },
-    minify: false,
-    sourcemap: true,
   },
-  server: {
-    port: 5173,
-    strictPort: true,
+  preview: {
+    port: 4000,
+    host: "0.0.0.0",
+    cors: true,
   },
 });

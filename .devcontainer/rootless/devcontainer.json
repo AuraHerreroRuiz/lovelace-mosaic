@@ -9,7 +9,7 @@
   "service": "developer-environment",
   "shutdownAction": "stopCompose",
   "workspaceFolder": "/workspace",
-  "postCreateCommand": "yarn install -y",
+  "postCreateCommand": "npm install -y",
   "containerEnv": {
     "DEV_CONTAINER": "1",
     "WORKSPACE_DIRECTORY": "${containerWorkspaceFolder}"

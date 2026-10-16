@@ -51,6 +51,10 @@ homeassistant:
           - 23f7020128014257b6927d96ac1c0100
       allow_bypass_login: true
     - type: homeassistant
+frontend:
+  extra_module_url:
+    - http://localhost:4000/mosaic.js
+
 EOF
 cat > /config/.storage/auth << EOF
 {
@@ -110,6 +114,7 @@ cat > /config/.storage/auth << EOF
     "refresh_tokens": []
   }
 }
+EOF
 cat > /config/.storage/lovelace_resources << EOF
 
 EOF
