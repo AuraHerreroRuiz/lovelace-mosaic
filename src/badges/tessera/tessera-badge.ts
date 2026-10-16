@@ -27,8 +27,9 @@ import { computeCssColor } from "../../ha/common/color/compute-color";
 import { registerCustomBadge } from "../../utils/custom-badges";
 import { getWeatherSvgIcon } from "../../utils/icons/weather-icon";
 import { weatherSVGStyles } from "../../utils/weather";
-import { TemplateBadgeConfig } from "./template-badge-config";
+import { TesseraBadgeConfig } from "./tessera-badge-config";
 import { CacheManager } from "../../utils/cache-manager";
+import { BADGE_EDITOR_NAME, BADGE_NAME } from "./const";
 
 const templateCache = new CacheManager<TemplateResults>(1000);
 
@@ -37,28 +38,28 @@ type TemplateResults = Partial<
 >;
 
 registerCustomBadge({
-  type: "mosaic-template-badge",
-  name: "Mosaic Template",
+  type: BADGE_NAME,
+  name: "Mosaic",
   description: "Build your own badge using templates",
 });
 
 const TEMPLATE_KEYS = ["icon", "color", "label", "content", "picture"] as const;
 type TemplateKey = (typeof TEMPLATE_KEYS)[number];
 
-@customElement("mosaic-template-badge")
-export class MosaicTemplateBadge extends LitElement implements LovelaceBadge {
+@customElement(BADGE_NAME)
+export class MosaicTesseraBadge extends LitElement implements LovelaceBadge {
   public static async getConfigElement(): Promise<LovelaceBadgeEditor> {
-    await import("./template-badge-editor");
+    await import("./tessera-badge-editor");
     return document.createElement(
-      "mosaic-template-badge-editor"
+      BADGE_EDITOR_NAME
     ) as LovelaceBadgeEditor;
   }
 
   public static async getStubConfig(
     _hass: HomeAssistant
-  ): Promise<TemplateBadgeConfig> {
+  ): Promise<TesseraBadgeConfig> {
     return {
-      type: `custom:mosaic-template-badge`,
+      type: `custom:${BADGE_NAME}`,
       content: "Hello",
       icon: "mdi:table-large",
       color: "blue",
@@ -67,7 +68,7 @@ export class MosaicTemplateBadge extends LitElement implements LovelaceBadge {
 
   @property({ attribute: false }) public hass?: HomeAssistant;
 
-  @state() protected _config?: TemplateBadgeConfig;
+  @state() protected _config?: TesseraBadgeConfig;
 
   @state() private _templateResults?: TemplateResults;
 
@@ -201,7 +202,7 @@ export class MosaicTemplateBadge extends LitElement implements LovelaceBadge {
     }
   }
 
-  setConfig(config: TemplateBadgeConfig): void {
+  setConfig(config: TesseraBadgeConfig): void {
     TEMPLATE_KEYS.forEach((key) => {
       if (
         this._config?.[key] !== config[key] ||
@@ -421,6 +422,6 @@ export class MosaicTemplateBadge extends LitElement implements LovelaceBadge {
 
 declare global {
   interface HTMLElementTagNameMap {
-    "mosaic-template-badge": MosaicTemplateBadge;
+    "mosaic-template-badge": MosaicTesseraBadge;
   }
 }

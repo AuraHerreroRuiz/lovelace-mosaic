@@ -14,7 +14,7 @@ import { LovelaceCardFeatureConfig } from "../../ha/panels/lovelace/card-feature
 import { lovelaceCardConfigStruct } from "../../shared/config/lovelace-card-config";
 import { layoutStruct } from "../../utils/layout";
 
-export type TemplateCardConfig = LovelaceCardConfig & {
+export type TesseraCardConfig = LovelaceCardConfig & {
   entity?: string;
   area?: string;
   // Content
@@ -57,7 +57,7 @@ export type TemplateCardConfig = LovelaceCardConfig & {
   fill_container?: boolean;
 };
 
-export const templateCardConfigStruct = assign(
+export const tesseraCardConfigStruct = assign(
   lovelaceCardConfigStruct,
   object({
     // Context
@@ -95,9 +95,9 @@ export const templateCardConfigStruct = assign(
   })
 );
 
-export const migrateTemplateCardConfig = (
-  config: TemplateCardConfig
-): TemplateCardConfig => {
+export const ensureMigratedConfig = (
+  config: TesseraCardConfig
+): TesseraCardConfig => {
   const newConfig = { ...config };
   if (newConfig.icon_color) {
     delete newConfig.icon_color;
@@ -116,7 +116,7 @@ export const migrateTemplateCardConfig = (
 };
 
 export const templateCardNeedsMigration = (
-  config: TemplateCardConfig
+  config: TesseraCardConfig
 ): boolean => {
   return Boolean(config.icon_color || config.layout || config.fill_container);
 };

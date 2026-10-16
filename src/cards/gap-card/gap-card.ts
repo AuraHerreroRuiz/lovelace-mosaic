@@ -7,22 +7,22 @@ import {
 } from "../../ha";
 import { MosaicBaseElement } from "../../utils/base-element";
 import { registerCustomCard } from "../../utils/custom-cards";
-import { EMPTY_CARD_EDITOR_NAME, EMPTY_CARD_NAME } from "./const";
+import { GAP_CARD_EDITOR_NAME, GAP_CARD_NAME } from "./const";
 
 registerCustomCard({
-  type: EMPTY_CARD_NAME,
+  type: GAP_CARD_NAME,
   name: "Mossaic Gap",
   description:
     "Empty card allows you to add a placeholder between your cards.",
 });
 
-@customElement(EMPTY_CARD_NAME)
-export class EmptyCard extends MosaicBaseElement implements LovelaceCard {
+@customElement(GAP_CARD_NAME)
+export class GapCard extends MosaicBaseElement implements LovelaceCard {
   @property({ type: Boolean }) public preview = false;
 
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
-    await import("./empty-card-editor");
-    return document.createElement(EMPTY_CARD_EDITOR_NAME) as LovelaceCardEditor;
+    await import("./gap-card-editor");
+    return document.createElement(GAP_CARD_EDITOR_NAME) as LovelaceCardEditor;
   }
 
   public getCardSize(): number {

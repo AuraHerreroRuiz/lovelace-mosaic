@@ -25,13 +25,14 @@ import {
   EditDetailElementEvent,
   EditSubElementEvent,
 } from "../../utils/lovelace/editor/types";
-import { getEntityDefaultTileIconAction } from "./template-card";
+import { getEntityDefaultTileIconAction } from "./tessera-card";
 import {
-  migrateTemplateCardConfig,
-  TemplateCardConfig,
-  templateCardConfigStruct,
+  ensureMigratedConfig,
   templateCardNeedsMigration,
-} from "./template-card-config";
+  TesseraCardConfig,
+  tesseraCardConfigStruct,
+} from "./tessera-card-config";
+import { TESSERA_CARD_EDTIOR_NAME } from "./const";
 
 export const TEMPLATE_CARD_LABELS = [
   "area",
@@ -59,35 +60,35 @@ export const TEMPLATE_CARD_HELPERS = [
   "multiline_secondary",
 ];
 
-@customElement("mosaic-template-card-editor")
-export class MosaicTemplateCardEditor
+@customElement(TESSERA_CARD_EDTIOR_NAME)
+export class MosaicTesseraCardEditor
   extends LitElement
   implements LovelaceCardEditor
 {
   @property({ attribute: false }) public hass!: HomeAssistant;
 
-  @state() private _config?: TemplateCardConfig;
+  @state() private _config?: TesseraCardConfig;
 
-  @state() private _legacyConfig?: TemplateCardConfig;
+  @state() private _legacyConfig?: TesseraCardConfig;
 
   connectedCallback() {
     super.connectedCallback();
     void loadHaComponents();
   }
 
-  public setConfig(config: TemplateCardConfig): void {
-    assert(config, templateCardConfigStruct);
+  public setConfig(config: TesseraCardConfig): void {
+    assert(config, tesseraCardConfigStruct);
     if (templateCardNeedsMigration(config)) {
       this._legacyConfig = { ...config };
       this._legacyConfig.type = "custom:mosaic-legacy-template-card";
     } else {
       delete this._legacyConfig;
     }
-    this._config = migrateTemplateCardConfig(config);
+    this._config = ensureMigratedConfig(config);
   }
 
   private _featureContext = memoizeOne(
-    (config: TemplateCardConfig): LovelaceCardFeatureContext => {
+    (config: TesseraCardConfig): LovelaceCardFeatureContext => {
       return {
         entity_id: config.entity,
         area_id: config.area,
@@ -405,7 +406,7 @@ export class MosaicTemplateCardEditor
     }
 
     const features = ev.detail.features as LovelaceCardFeatureConfig[];
-    const config: TemplateCardConfig = {
+    const config: TesseraCardConfig = {
       ...this._config,
       features,
     };
@@ -449,9 +450,9 @@ export class MosaicTemplateCardEditor
       return;
     }
 
-    const newConfig = ev.detail.value as TemplateCardConfig;
+    const newConfig = ev.detail.value as TesseraCardConfig;
 
-    const config: TemplateCardConfig = {
+    const config: TesseraCardConfig = {
       features: this._config.features,
       ...newConfig,
     };
@@ -520,6 +521,6 @@ export class MosaicTemplateCardEditor
 
 declare global {
   interface HTMLElementTagNameMap {
-    "mosaic-template-card-editor": MosaicTemplateCardEditor;
+    "mosaic-tessera-card-editor": MosaicTesseraCardEditor;
   }
 }

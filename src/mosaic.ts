@@ -1,8 +1,8 @@
 import { version } from "../package.json";
 
-import "./cards/empty-card/empty-card"
-import "./cards/template-card/template-card";
-import "./badges/template/template-badge";
+import "./cards/gap-card/gap-card"
+import "./cards/tessera-card/tessera-card";
+import "./badges/tessera/tessera-badge";
 
 console.info(
   `%c Mosaic 🪟 - ${version}`,
