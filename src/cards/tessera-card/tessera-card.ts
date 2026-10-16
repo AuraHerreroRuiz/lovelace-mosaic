@@ -28,11 +28,12 @@ import { CacheManager } from "../../utils/cache-manager";
 import { registerCustomCard } from "../../utils/custom-cards";
 import { LovelaceCardFeatureConfig } from "../../ha/panels/lovelace/card-features/types";
 import {
-  migrateTemplateCardConfig,
-  TemplateCardConfig,
-} from "./template-card-config";
+  ensureMigratedConfig,
+  TesseraCardConfig,
+} from "./tessera-card-config";
 import { getWeatherSvgIcon } from "../../utils/icons/weather-icon";
 import { weatherSVGStyles } from "../../utils/weather";
+import { TESSERA_CARD_EDTIOR_NAME, TESSERA_CARD_NAME } from "./const";
 
 export const getEntityDefaultTileIconAction = (entityId: string) => {
   const domain = computeDomain(entityId);
@@ -44,7 +45,7 @@ export const getEntityDefaultTileIconAction = (entityId: string) => {
 };
 
 registerCustomCard({
-  type: "mosaic-tessera",
+  type: TESSERA_CARD_NAME,
   name: "Mosaic Tessera",
   description: "Tile card supporting templates",
 });
@@ -73,18 +74,18 @@ export interface LovelaceCardFeatureContext {
   area_id?: string;
 }
 
-@customElement("mosaic-tessera")
+@customElement(TESSERA_CARD_NAME)
 export class MosaicTessera extends LitElement implements LovelaceCard {
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
-    await import("./template-card-editor");
+    await import("./tessera-card-editor");
     return document.createElement(
-      "mosaic-template-card-editor"
+      TESSERA_CARD_EDTIOR_NAME
     ) as LovelaceCardEditor;
   }
 
-  public static getStubConfig(): TemplateCardConfig {
+  public static getStubConfig(): TesseraCardConfig {
     return {
-      type: `custom:mosaic-tessera`,
+      type: `custom:${TESSERA_CARD_NAME}`,
       icon: `mdi:table-large`,
       primary: `Primary information`,
       secondary: `Secondary information`,
@@ -96,7 +97,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
 
   @property({ attribute: false }) public layout?: string;
 
-  @state() private _config?: TemplateCardConfig;
+  @state() private _config?: TesseraCardConfig;
 
   @state() private _templateResults?: TemplateResults;
 
@@ -242,8 +243,8 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
     }
   }
 
-  public setConfig(config: TemplateCardConfig): void {
-    this._config = migrateTemplateCardConfig(config);
+  public setConfig(config: TesseraCardConfig): void {
+    this._config = ensureMigratedConfig(config);
 
     if (this._config.entity) {
       if (!this._config.tap_action) {
@@ -258,7 +259,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
   }
 
   private _featureContext = memoizeOne(
-    (config: TemplateCardConfig): LovelaceCardFeatureContext => {
+    (config: TesseraCardConfig): LovelaceCardFeatureContext => {
       return {
         entity_id: config.entity,
         area_id: config.area,
@@ -366,7 +367,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
     );
   }
 
-  private _featurePosition = memoizeOne((config: TemplateCardConfig) => {
+  private _featurePosition = memoizeOne((config: TesseraCardConfig) => {
     if (config.vertical) {
       return "bottom";
     }
@@ -380,7 +381,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
 
   private _featureLayout = memoizeOne(
     (
-      config: TemplateCardConfig,
+      config: TesseraCardConfig,
       inlineFeaturesBelow: boolean
     ): {
       inline: LovelaceCardFeatureConfig[];
@@ -399,7 +400,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
     }
   );
 
-  private _featureRows(config: TemplateCardConfig): number {
+  private _featureRows(config: TesseraCardConfig): number {
     const { below, columns } = this._featureLayout(
       config,
       this._supportsInlineFeaturesBelow
@@ -799,6 +800,6 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
 
 declare global {
   interface HTMLElementTagNameMap {
-    "mosaic-tessera": MosaicTessera;
+    "mosaic-tessera-card": MosaicTessera;
   }
 }

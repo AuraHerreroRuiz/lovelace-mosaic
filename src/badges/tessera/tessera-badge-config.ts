@@ -6,7 +6,7 @@ import {
 } from "../../shared/config/actions-config";
 import { lovelaceBadgeConfigStruct } from "../../shared/config/lovelace-badge-config";
 
-export type TemplateBadgeConfig = LovelaceBadgeConfig &
+export type TesseraBadgeConfig = LovelaceBadgeConfig &
   ActionsSharedConfig & {
     entity?: string;
     area?: string;
@@ -18,7 +18,7 @@ export type TemplateBadgeConfig = LovelaceBadgeConfig &
     entity_id?: string | string[];
   };
 
-export const templateBadgeConfigStruct = assign(
+export const tesseraBadgeConfigStruct = assign(
   lovelaceBadgeConfigStruct,
   actionsSharedConfigStruct,
   object({

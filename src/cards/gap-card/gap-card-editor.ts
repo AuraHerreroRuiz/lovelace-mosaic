@@ -4,8 +4,8 @@ import { LovelaceCardEditor } from "../../ha";
 import setupCustomlocalize from "../../localize";
 import { MosaicBaseElement } from "../../utils/base-element";
 import { HaFormSchema } from "../../utils/form/ha-form";
-import { EMPTY_CARD_EDITOR_NAME } from "./const";
-import { EmptyCardConfig } from "./empty-card-config";
+import { GAP_CARD_EDITOR_NAME } from "./const";
+import { GapCardConfig } from "./gap-card-config";
 
 const SCHEMA: HaFormSchema[] = [
   {
@@ -14,12 +14,12 @@ const SCHEMA: HaFormSchema[] = [
   },
 ];
 
-@customElement(EMPTY_CARD_EDITOR_NAME)
+@customElement(GAP_CARD_EDITOR_NAME)
 export class EntityCardEditor
   extends MosaicBaseElement
   implements LovelaceCardEditor
 {
-  @state() private _config?: EmptyCardConfig;
+  @state() private _config?: GapCardConfig;
 
   public setConfig(): void {
     // No config necessary

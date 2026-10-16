@@ -10,9 +10,10 @@ import {
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { loadHaComponents } from "../../utils/loader";
 import {
-  TemplateBadgeConfig,
-  templateBadgeConfigStruct,
-} from "./template-badge-config";
+  TesseraBadgeConfig,
+  tesseraBadgeConfigStruct,
+} from "./tessera-badge-config";
+import { BADGE_EDITOR_NAME } from "./const";
 
 export const TEMPLATE_BADGE_LABELS = ["label", "content"];
 
@@ -75,22 +76,22 @@ const SCHEMA = [
   },
 ] as const satisfies readonly HaFormSchema[];
 
-@customElement("mosaic-template-badge-editor")
-export class MosaicTemplateBadgeEditor
+@customElement(BADGE_EDITOR_NAME)
+export class MosaicTesseraBadgeEditor
   extends LitElement
   implements LovelaceBadgeEditor
 {
   @property({ attribute: false }) public hass!: HomeAssistant;
 
-  @state() private _config?: TemplateBadgeConfig;
+  @state() private _config?: TesseraBadgeConfig;
 
   connectedCallback() {
     super.connectedCallback();
     void loadHaComponents();
   }
 
-  public setConfig(config: TemplateBadgeConfig): void {
-    assert(config, templateBadgeConfigStruct);
+  public setConfig(config: TesseraBadgeConfig): void {
+    assert(config, tesseraBadgeConfigStruct);
     this._config = config;
   }
 
@@ -149,6 +150,6 @@ export class MosaicTemplateBadgeEditor
 
 declare global {
   interface HTMLElementTagNameMap {
-    "mosaic-template-badge-editor": MosaicTemplateBadgeEditor;
+    "mosaic-tessera-badge-editor": MosaicTesseraBadgeEditor;
   }
 }
