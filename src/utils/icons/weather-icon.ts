@@ -1,6 +1,6 @@
 import { getWeatherStateSVG } from "../weather";
 
-export const weatherSVGs = new Set<string>([
+const weatherSVGs = new Set<string>([
   "clear-night",
   "cloudy",
   "fog",
