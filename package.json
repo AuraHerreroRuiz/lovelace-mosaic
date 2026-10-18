@@ -7,7 +7,8 @@
   "scripts": {
     "start": "concurrently --kill-others --names build,serve \"vite build --watch\" \"vite preview\"",
     "build": "vite build",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "knip": "knip"
   },
   "author": "Aura Herrro Ruiz",
   "repository": {
@@ -30,15 +31,23 @@
     "superstruct": "^2.0.2"
   },
   "devDependencies": {
+    "@eslint/css": "^2.0.1",
+    "@eslint/js": "^10.0.1",
+    "@eslint/json": "^2.1.1",
     "@types/culori": "^4.0.1",
     "@types/hammerjs": "^2.0.46",
     "@types/js-yaml": "^4.0.9",
+    "@types/node": "^26.6.5",
     "browserslist-to-esbuild": "^2.1.1",
     "concurrently": "^10.0.3",
-    "eslint": "^10.3.0",
+    "eslint": "^10.13.0",
+    "globals": "^17.13.0",
+    "jiti": "^2.7.0",
+    "knip": "^6.42.0",
     "prettier": "^3.8.3",
     "terser": "^5.47.1",
     "typescript": "^6.0.3",
+    "typescript-eslint": "^8.71.2",
     "vite": "^8.0.11"
   }
 }
