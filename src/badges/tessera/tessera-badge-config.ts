@@ -3,8 +3,8 @@ import { LovelaceBadgeConfig } from "../../ha";
 import {
   ActionsSharedConfig,
   actionsSharedConfigStruct,
-} from "../../shared/config/actions-config";
-import { lovelaceBadgeConfigStruct } from "../../shared/config/lovelace-badge-config";
+} from "../../config/actions-config";
+import { lovelaceBadgeConfigStruct } from "../../config/lovelace-badge-config";
 
 export type TesseraBadgeConfig = LovelaceBadgeConfig &
   ActionsSharedConfig & {

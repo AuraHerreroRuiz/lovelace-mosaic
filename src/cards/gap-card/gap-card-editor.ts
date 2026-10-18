@@ -1,8 +1,7 @@
-import { html } from "lit";
-import { customElement, state } from "lit/decorators.js";
-import { LovelaceCardEditor } from "../../ha";
+import { html, LitElement } from "lit";
+import { customElement, property, state } from "lit/decorators.js";
+import { HomeAssistant, LovelaceCardEditor } from "../../ha";
 import setupCustomlocalize from "../../localize";
-import { MosaicBaseElement } from "../../utils/base-element";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { GAP_CARD_EDITOR_NAME } from "./const";
 import { GapCardConfig } from "./gap-card-config";
@@ -16,9 +15,11 @@ const SCHEMA: HaFormSchema[] = [
 
 @customElement(GAP_CARD_EDITOR_NAME)
 export class EntityCardEditor
-  extends MosaicBaseElement
+  extends LitElement
   implements LovelaceCardEditor
 {
+  @property({ attribute: false }) public hass!: HomeAssistant;
+
   @state() private _config?: GapCardConfig;
 
   public setConfig(): void {

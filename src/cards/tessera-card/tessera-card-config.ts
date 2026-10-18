@@ -11,8 +11,7 @@ import {
 } from "superstruct";
 import { ActionConfig, actionConfigStruct, LovelaceCardConfig } from "../../ha";
 import { LovelaceCardFeatureConfig } from "../../ha/panels/lovelace/card-features/types";
-import { lovelaceCardConfigStruct } from "../../shared/config/lovelace-card-config";
-import { layoutStruct } from "../../utils/layout";
+import { lovelaceCardConfigStruct } from "../../config/lovelace-card-config";
 
 export type TesseraCardConfig = LovelaceCardConfig & {
   entity?: string;

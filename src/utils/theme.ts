@@ -3,20 +3,6 @@ import { css } from "lit";
 export const themeVariables = css`
   --spacing: var(--mush-spacing, 10px);
 
-  /* Title */
-  --title-padding: var(--mush-title-padding, 24px 12px 8px);
-  --title-spacing: var(--mush-title-spacing, 8px);
-  --title-font-size: var(--mush-title-font-size, 24px);
-  --title-font-weight: var(--mush-title-font-weight, normal);
-  --title-line-height: var(--mush-title-line-height, 32px);
-  --title-color: var(--mush-title-color, var(--primary-text-color));
-  --title-letter-spacing: var(--mush-title-letter-spacing, -0.288px);
-  --subtitle-font-size: var(--mush-subtitle-font-size, 16px);
-  --subtitle-font-weight: var(--mush-subtitle-font-weight, normal);
-  --subtitle-line-height: var(--mush-subtitle-line-height, 24px);
-  --subtitle-color: var(--mush-subtitle-color, var(--secondary-text-color));
-  --subtitle-letter-spacing: var(--mush-subtitle-letter-spacing, 0px);
-
   /* Card */
   --card-primary-font-size: var(--mush-card-primary-font-size, 14px);
   --card-secondary-font-size: var(--mush-card-secondary-font-size, 12px);
@@ -37,45 +23,6 @@ export const themeVariables = css`
     --mush-card-secondary-letter-spacing,
     0.4px
   );
-
-  /* Chips */
-  --chip-spacing: var(--mush-chip-spacing, 8px);
-  --chip-padding: var(--mush-chip-padding, 0 0.25em);
-  --chip-height: var(--mush-chip-height, 36px);
-  --chip-border-radius: var(--mush-chip-border-radius, 19px);
-  --chip-border-width: var(
-    --mush-chip-border-width,
-    var(--ha-card-border-width, 1px)
-  );
-  --chip-border-color: var(
-    --mush-chip-border-color,
-    var(--ha-card-border-color, var(--divider-color))
-  );
-  --chip-box-shadow: var(
-    --mush-chip-box-shadow,
-    var(--ha-card-box-shadow, "none")
-  );
-  --chip-font-size: var(--mush-chip-font-size, 0.3em);
-  --chip-font-weight: var(--mush-chip-font-weight, bold);
-  --chip-icon-size: var(--mush-chip-icon-size, 0.5em);
-  --chip-avatar-padding: var(--mush-chip-avatar-padding, 0.1em);
-  --chip-avatar-border-radius: var(--mush-chip-avatar-border-radius, 50%);
-  --chip-background: var(
-    --mush-chip-background,
-    var(--ha-card-background, var(--card-background-color, white))
-  );
-  /* Controls */
-  --control-border-radius: var(--mush-control-border-radius, 12px);
-  --control-height: var(--mush-control-height, 42px);
-  --control-button-ratio: var(--mush-control-button-ratio, 1);
-  --control-icon-size: var(--mush-control-icon-size, 0.5em);
-  --control-spacing: var(--mush-control-spacing, 12px);
-
-  /* Slider */
-  --slider-threshold: var(--mush-slider-threshold);
-
-  /* Input Number */
-  --input-number-debounce: var(--mush-input-number-debounce);
 
   /* Layout */
   --layout-align: var(--mush-layout-align, center);

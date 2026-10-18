@@ -6,7 +6,6 @@ import {
   LovelaceViewConfig,
   ShowViewConfig,
 } from "../../../ha";
-import { LovelaceChipConfig } from "../chip/types";
 
 export interface YamlChangedEvent extends Event {
   detail: {
@@ -101,7 +100,7 @@ export interface BadgePickTarget extends EventTarget {
 
 export interface SubElementEditorConfig {
   index?: number;
-  elementConfig?: LovelaceCardFeatureConfig | LovelaceChipConfig;
+  elementConfig?: LovelaceCardFeatureConfig;
   saveElementConfig?: (elementConfig: any) => void;
   context?: any;
   type:
