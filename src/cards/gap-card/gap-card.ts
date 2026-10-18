@@ -1,11 +1,10 @@
-import { css, CSSResultGroup, html, nothing } from "lit";
+import { css, CSSResultGroup, html, LitElement, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import {
   LovelaceCard,
   LovelaceCardEditor,
   type LovelaceGridOptions,
 } from "../../ha";
-import { MosaicBaseElement } from "../../utils/base-element";
 import { registerCustomCard } from "../../utils/custom-cards";
 import { GAP_CARD_EDITOR_NAME, GAP_CARD_NAME } from "./const";
 
@@ -17,7 +16,7 @@ registerCustomCard({
 });
 
 @customElement(GAP_CARD_NAME)
-export class GapCard extends MosaicBaseElement implements LovelaceCard {
+export class GapCard extends LitElement implements LovelaceCard {
   @property({ type: Boolean }) public preview = false;
 
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
@@ -54,7 +53,6 @@ export class GapCard extends MosaicBaseElement implements LovelaceCard {
 
   static get styles(): CSSResultGroup {
     return [
-      super.styles,
       css`
         :host {
           display: block;
