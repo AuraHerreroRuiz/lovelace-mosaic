@@ -50,9 +50,7 @@ type TemplateKey = (typeof TEMPLATE_KEYS)[number];
 export class MosaicTesseraBadge extends LitElement implements LovelaceBadge {
   public static async getConfigElement(): Promise<LovelaceBadgeEditor> {
     await import("./tessera-badge-editor");
-    return document.createElement(
-      BADGE_EDITOR_NAME
-    ) as LovelaceBadgeEditor;
+    return document.createElement(BADGE_EDITOR_NAME) as LovelaceBadgeEditor;
   }
 
   public static async getStubConfig(

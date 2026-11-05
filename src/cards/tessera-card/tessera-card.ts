@@ -27,10 +27,7 @@ import { isTemplate } from "../../ha/common/string/has-template";
 import { CacheManager } from "../../utils/cache-manager";
 import { registerCustomCard } from "../../utils/custom-cards";
 import { LovelaceCardFeatureConfig } from "../../ha/panels/lovelace/card-features/types";
-import {
-  ensureMigratedConfig,
-  TesseraCardConfig,
-} from "./tessera-card-config";
+import { ensureMigratedConfig, TesseraCardConfig } from "./tessera-card-config";
 import { getWeatherSvgIcon } from "../../utils/icons/weather-icon";
 import { weatherSVGStyles } from "../../utils/weather";
 import { TESSERA_CARD_EDTIOR_NAME, TESSERA_CARD_NAME } from "./const";
@@ -89,7 +86,6 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       icon: `mdi:table-large`,
       primary: `Primary information`,
       secondary: `Secondary information`,
-
     };
   }
 

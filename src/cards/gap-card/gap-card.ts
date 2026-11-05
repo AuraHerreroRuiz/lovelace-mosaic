@@ -11,8 +11,7 @@ import { GAP_CARD_EDITOR_NAME, GAP_CARD_NAME } from "./const";
 registerCustomCard({
   type: GAP_CARD_NAME,
   name: "Mossaic Gap",
-  description:
-    "Empty card allows you to add a placeholder between your cards.",
+  description: "Empty card allows you to add a placeholder between your cards.",
 });
 
 @customElement(GAP_CARD_NAME)
