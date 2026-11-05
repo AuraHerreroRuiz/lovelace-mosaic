@@ -37,6 +37,7 @@
         "secondary": "Secondary information",
         "features_position": "First feature position",
         "bottom_features_columns": "Number of features per row",
+        "bottom_features_divider": "a",
         "first_feature_position_option_description": {
           "bottom": "Display all features below",
           "inline": "Display the first feature inline"

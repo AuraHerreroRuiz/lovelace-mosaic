@@ -444,7 +444,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
 
     const featureContext = this._featureContext(this._config);
 
-    const divisorDisplay = this._config.bottom_features_divisor;
+    const dividerDisplay = this._config.bottom_features_divider;
 
     const featureOnly =
       (features.inline.length > 0 || features.below.length > 0) &&
@@ -467,8 +467,9 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       "has-features-below": features.below.length > 0,
       "fixed-height": fixedInfoHeight,
       "feature-only": featureOnly,
-      divisor: divisorDisplay === "visible",
-      "features-divided": divisorDisplay === "visible" || divisorDisplay ==="invisible"
+      divider: dividerDisplay === "visible",
+      "features-divided":
+        dividerDisplay === "visible" || dividerDisplay === "invisible",
     });
 
     const contentClasses = classMap({
@@ -774,11 +775,11 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
           (var(--column-gap, 0px) / 2) + var(--ha-space-3, 12px)
         );
       }
-      .container.has-features-below.features-divided.divisor .features-below {
+      .container.has-features-below.features-divided.divider .features-below {
         --ha-card-feature-divider: 1px solid
           var(--ha-color-border-neutral-quiet);
       }
-      .container.has-features-below.features-divided:not(.divisor)
+      .container.has-features-below.features-divided:not(.divider)
         .features-below {
         --ha-card-feature-divider: 1px solid transparent;
       }

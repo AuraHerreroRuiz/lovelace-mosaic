@@ -267,7 +267,7 @@ export class MosaicTesseraCardEditor
           },
         },
         {
-          name: "bottom_features_divisor",
+          name: "bottom_features_divider",
           required: true,
           selector: {
             select: {
@@ -350,7 +350,7 @@ export class MosaicTesseraCardEditor
       data.first_feature_position = "bottom";
     }
     if (!data.bottom_features_columns) data.bottom_features_columns = 2;
-    if (!data.bottom_features_divisor) data.bottom_features_divisor = "visible";
+    if (!data.bottom_features_divider) data.bottom_features_divider = "visible";
 
     const featuresSchema = this._featuresSchema(
       this.hass.localize,
