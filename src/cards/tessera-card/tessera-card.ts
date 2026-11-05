@@ -467,7 +467,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       "has-features-below": features.below.length > 0,
       "fixed-height": fixedInfoHeight,
       "feature-only": featureOnly,
-      divisor: divisorDisplay === "visible", // TODO Variable here from the config.
+      divisor: divisorDisplay === "visible",
       "features-divided": divisorDisplay === "visible" || divisorDisplay ==="invisible"
     });
 
