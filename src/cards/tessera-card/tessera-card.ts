@@ -26,11 +26,12 @@ import { computeCssColor } from "../../ha/common/color/compute-color";
 import { isTemplate } from "../../ha/common/string/has-template";
 import { CacheManager } from "../../utils/cache-manager";
 import { registerCustomCard } from "../../utils/custom-cards";
-import { LovelaceCardFeatureConfig } from "../../ha/panels/lovelace/card-features/types";
 import { ensureMigratedConfig, TesseraCardConfig } from "./tessera-card-config";
 import { getWeatherSvgIcon } from "../../utils/icons/weather-icon";
 import { weatherSVGStyles } from "../../utils/weather";
 import { TESSERA_CARD_EDTIOR_NAME, TESSERA_CARD_NAME } from "./const";
+import "../../features/features";
+import { MosaicCardFeatureConfig } from "../../features/types";
 
 export const getEntityDefaultTileIconAction = (entityId: string) => {
   const domain = computeDomain(entityId);
@@ -195,7 +196,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       );
       this._unsubRenderTemplates.set(key, sub);
       await sub;
-    } catch (_err) {
+    } catch {
       const result = {
         result: this._config[key] ?? "",
         listeners: {
@@ -230,6 +231,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       // UnsubscribeFunc is typed `() => void` but resolves a promise that
       // rejects with `not_found` if the subscription is already gone.
       await unsub();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
       if (err.code === "not_found" || err.code === "template_error") {
         // If we get here, the connection was probably already closed. Ignore.
@@ -291,7 +293,6 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
 
   public getGridOptions(): LovelaceGridOptions {
     let columns = 6;
-    let rows = 0;
 
     const hasContent = Boolean(
       this._config?.icon ||
@@ -300,7 +301,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       this._config?.secondary
     );
 
-    rows = hasContent ? 1 : 0;
+    let rows = hasContent ? 1 : 0;
 
     const featurePosition = this._config && this._featurePosition(this._config);
     const featuresCount = this._config?.features?.length || 0;
@@ -380,8 +381,8 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       config: TesseraCardConfig,
       inlineFeaturesBelow: boolean
     ): {
-      inline: LovelaceCardFeatureConfig[];
-      below: LovelaceCardFeatureConfig[];
+      inline: MosaicCardFeatureConfig[];
+      below: MosaicCardFeatureConfig[];
       columns: number;
     } => {
       const features = config.features || [];
@@ -397,11 +398,17 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
   );
 
   private _featureRows(config: TesseraCardConfig): number {
-    const { below, columns } = this._featureLayout(
+    const { below: featuresBelow, columns } = this._featureLayout(
       config,
       this._supportsInlineFeaturesBelow
     );
-    return Math.ceil(below.length / Math.max(columns, 1));
+    let fullWidthFeatures = 0;
+    for (const feature of featuresBelow) {
+      if (feature.mosaic_full_width) fullWidthFeatures++;
+    }
+    return Math.ceil(
+      (featuresBelow.length - fullWidthFeatures) / Math.max(columns, 1) + fullWidthFeatures
+    );
   }
 
   protected render() {
@@ -568,21 +575,21 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
                   : nothing}
                 ${features.inline.length > 0
                   ? html`
-                      <hui-card-features
+                      <mosaic-card-features
                         class="features-inline"
                         .hass=${this.hass}
                         .context=${featureContext}
                         .color=${cssColor}
                         .features=${features.inline}
                         .position=${featurePosition}
-                      ></hui-card-features>
+                      ></mosaic-card-features>
                     `
                   : nothing}
               </div>`
             : nothing}
           ${features.below.length > 0
             ? html`
-                <hui-card-features
+                <mosaic-card-features
                   class="features-below"
                   .columns=${features.columns}
                   .hass=${this.hass}
@@ -590,7 +597,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
                   .color=${cssColor}
                   .features=${features.below}
                   .position=${"bottom"}
-                ></hui-card-features>
+                ></mosaic-card-features>
               `
             : nothing}
         </div>
@@ -738,7 +745,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
         transition: background-color 180ms ease-in-out;
         box-sizing: border-box;
       }
-      hui-card-features {
+      mosaic-card-features {
         --feature-color: var(--tile-color);
         padding: 0 var(--ha-space-3, 12px) var(--ha-space-3, 12px)
           var(--ha-space-3, 12px);
@@ -767,12 +774,12 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       .container.feature-only {
         justify-content: flex-end;
       }
-      .container.feature-only hui-card-features {
+      .container.feature-only tessera-card-features {
         flex: 1;
         width: 100%;
         padding: var(--ha-space-3, 12px);
       }
-      .container.feature-only.horizontal .row hui-card-features {
+      .container.feature-only.horizontal .row tessera-card-features {
         padding: 0 var(--ha-space-3, 12px);
       }
       .container.feature-only.horizontal .features-below {
@@ -783,7 +790,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       .container.horizontal .content:not(:has(ha-tile-info)) {
         flex: none;
       }
-      .container.horizontal:not(:has(ha-tile-info)) .row hui-card-features {
+      .container.horizontal:not(:has(ha-tile-info)) .row tessera-card-features {
         width: auto;
         flex: 1;
       }

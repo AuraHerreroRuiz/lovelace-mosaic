@@ -1,8 +1,10 @@
 export type LovelaceCardFeatureConfig = {
   type: string;
-} & Record<string, any>;
+} & Record<string, unknown>;
 
 export interface LovelaceCardFeatureContext {
   entity_id?: string;
-  area_id?: string;
+  area_id?: string
 }
+
+export type LovelaceCardFeaturePosition = "bottom" | "inline";

@@ -10,8 +10,8 @@ import {
   union,
 } from "superstruct";
 import { ActionConfig, actionConfigStruct, LovelaceCardConfig } from "../../ha";
-import { LovelaceCardFeatureConfig } from "../../ha/panels/lovelace/card-features/types";
 import { lovelaceCardConfigStruct } from "../../config/lovelace-card-config";
+import { MosaicCardFeatureConfig } from "../../features/types";
 
 export type TesseraCardConfig = LovelaceCardConfig & {
   entity?: string;
@@ -37,7 +37,7 @@ export type TesseraCardConfig = LovelaceCardConfig & {
   icon_hold_action?: ActionConfig;
   icon_double_tap_action?: ActionConfig;
   // Features
-  features?: LovelaceCardFeatureConfig[];
+  features?: MosaicCardFeatureConfig[];
   features_position?: "bottom" | "inline";
   // Entity IDs for template
   entity_id?: string | string[];
