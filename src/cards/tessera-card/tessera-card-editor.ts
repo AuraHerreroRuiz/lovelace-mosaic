@@ -45,6 +45,7 @@ export const TESSERA_CARD_LABELS = [
   "primary",
   "secondary",
   "multiline_secondary",
+  "bottom_features_divider"
 ];
 
 export const TILE_LABELS = [
@@ -59,7 +60,7 @@ export const TESSERA_CARD_HELPERS = [
   "area",
   "entity",
   "badge_text",
-  "multiline_secondary",
+  "multiline_secondary"
 ];
 
 @customElement(TESSERA_CARD_EDTIOR_NAME)
@@ -272,7 +273,12 @@ export class MosaicTesseraCardEditor
           selector: {
             select: {
               mode: "box",
-              options: ["visible", "invisible", "disabled"],
+              options: ["visible", "invisible", "disabled"].map((value) => ({
+                label: customLocalize(
+                  `editor.card.tessera.bottom_features_divider_options.${value}`
+                ),
+                value
+              })),
             },
           },
         },
