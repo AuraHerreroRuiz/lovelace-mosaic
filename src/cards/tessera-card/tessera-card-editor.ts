@@ -41,7 +41,7 @@ export const TESSERA_CARD_LABELS = [
   "badge_icon",
   "badge_text",
   "features_position",
-  "below_features_columns",
+  "bottom_features_columns",
   "primary",
   "secondary",
   "multiline_secondary",
@@ -256,8 +256,7 @@ export class MosaicTesseraCardEditor
           },
         },
         {
-          name: "below_features_columns",
-          icon: "mdi:table-column-width",
+          name: "bottom_features_columns",
           selector: {
             number: {
               slider_ticks: true,

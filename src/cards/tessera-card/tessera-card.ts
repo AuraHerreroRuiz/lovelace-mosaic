@@ -304,8 +304,8 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
 
     let min_rows = hasContent ? 1 : 0;
 
-    const firstFeaturePosition
-      = this._config && this._firstFeaturePosition(this._config);
+    const firstFeaturePosition =
+      this._config && this._firstFeaturePosition(this._config);
     const featuresCount = this._config?.features?.length || 0;
     if (this._config && featuresCount) {
       if (firstFeaturePosition === "inline") {
@@ -332,7 +332,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
     return {
       columns,
       min_columns,
-      min_rows
+      min_rows,
     };
   }
 
@@ -375,8 +375,8 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
   });
 
   private _belowFeaturesColumns = memoizeOne((config: TesseraCardConfig) => {
-    return config.below_features_columns || 1;
-  })
+    return config.bottom_features_columns || 1;
+  });
 
   private get _supportsInlineFeaturesBelow(): boolean {
     const haVersion = this.hass?.connection?.haVersion;
@@ -394,13 +394,13 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
     } => {
       const features = config.features || [];
       const featurePosition = this._firstFeaturePosition(config);
-      const columns = this._belowFeaturesColumns(config)
+      const columns = this._belowFeaturesColumns(config);
       if (featurePosition !== "inline") {
         return { inline: [], below: features, columns: columns };
       }
       const inlineFeature = features.slice(0, 1);
       const featuresBelow = inlineFeaturesBelow ? features.slice(1) : [];
-      return { inline: inlineFeature, below: featuresBelow, columns  };
+      return { inline: inlineFeature, below: featuresBelow, columns };
     }
   );
 
