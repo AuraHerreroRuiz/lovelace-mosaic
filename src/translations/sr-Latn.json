@@ -18,7 +18,7 @@
         "picture": "Slika",
         "picture_helper": "Ako je podešeno, zameniće ikonu."
       },
-      "template": {
+      "tessera": {
         "area_helper": "Koristi se u šablonima i funkcijama",
         "area": "Prostorija",
         "badge_color": "Boja bedža",

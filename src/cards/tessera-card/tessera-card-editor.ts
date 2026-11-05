@@ -33,12 +33,15 @@ import {
   tesseraCardConfigStruct,
 } from "./tessera-card-config";
 import { TESSERA_CARD_EDTIOR_NAME } from "./const";
+import { MosaicCardFeatureConfig } from "../../features/types";
 
-export const TEMPLATE_CARD_LABELS = [
+export const TESSERA_CARD_LABELS = [
   "area",
   "badge_color",
   "badge_icon",
   "badge_text",
+  "features_position",
+  "below_features_columns",
   "primary",
   "secondary",
   "multiline_secondary",
@@ -47,13 +50,12 @@ export const TEMPLATE_CARD_LABELS = [
 export const TILE_LABELS = [
   "content_layout",
   "vertical",
-  "features_position",
   "icon_tap_action",
   "icon_hold_action",
   "icon_double_tap_action",
 ];
 
-export const TEMPLATE_CARD_HELPERS = [
+export const TESSERA_CARD_HELPERS = [
   "area",
   "entity",
   "badge_text",
@@ -223,20 +225,24 @@ export class MosaicTesseraCardEditor
   );
 
   private _featuresSchema = memoizeOne(
-    (localize: LocalizeFunc, vertical: boolean) =>
+    (
+      hassLocalize: LocalizeFunc,
+      customLocalize: LocalizeFunc,
+      vertical: boolean
+    ) =>
       [
         {
-          name: "features_position",
+          name: "first_feature_position",
           required: true,
           selector: {
             select: {
               mode: "box",
               options: ["bottom", "inline"].map((value) => ({
-                label: localize(
+                label: hassLocalize(
                   `ui.panel.lovelace.editor.card.tile.features_position_options.${value}`
                 ),
-                description: localize(
-                  `ui.panel.lovelace.editor.card.tile.features_position_options.${value}_description`
+                description: customLocalize(
+                  `editor.card.tessera.first_feature_position_option_description.${value}`
                 ),
                 value,
                 image: {
@@ -246,6 +252,17 @@ export class MosaicTesseraCardEditor
                 },
                 disabled: vertical && value === "inline",
               })),
+            },
+          },
+        },
+        {
+          name: "below_features_columns",
+          icon: "mdi:table-column-width",
+          selector: {
+            number: {
+              slider_ticks: true,
+              min: 1,
+              max: 5,
             },
           },
         },
@@ -261,8 +278,8 @@ export class MosaicTesseraCardEditor
     if (GENERIC_LABELS.includes(schema.name)) {
       return customLocalize(`editor.card.generic.${schema.name}`);
     }
-    if (TEMPLATE_CARD_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.template.${schema.name}`);
+    if (TESSERA_CARD_LABELS.includes(schema.name)) {
+      return customLocalize(`editor.card.tessera.${schema.name}`);
     }
     if (TILE_LABELS.includes(schema.name)) {
       return this.hass!.localize(
@@ -282,8 +299,8 @@ export class MosaicTesseraCardEditor
     if (GENERIC_HELPERS.includes(schema.name)) {
       return customLocalize(`editor.card.generic.${schema.name}_helper`);
     }
-    if (TEMPLATE_CARD_HELPERS.includes(schema.name)) {
-      return customLocalize(`editor.card.template.${schema.name}_helper`);
+    if (TESSERA_CARD_HELPERS.includes(schema.name)) {
+      return customLocalize(`editor.card.tessera.${schema.name}_helper`);
     }
     return undefined;
   };
@@ -317,12 +334,13 @@ export class MosaicTesseraCardEditor
     };
 
     // Default features position to bottom and force it to bottom in vertical mode
-    if (!data.features_position || data.vertical) {
-      data.features_position = "bottom";
+    if (!data.first_feature_position || data.vertical) {
+      data.first_feature_position = "bottom";
     }
 
     const featuresSchema = this._featuresSchema(
       this.hass.localize,
+      customLocalize,
       data.content_layout === "vertical"
     );
 
@@ -430,12 +448,12 @@ export class MosaicTesseraCardEditor
       context: featureContext,
       type: "feature",
     } as EditSubElementEvent<
-      LovelaceCardFeatureConfig,
+      MosaicCardFeatureConfig,
       LovelaceCardFeatureContext
     >);
   }
 
-  private _updateFeature(index: number, feature: LovelaceCardFeatureConfig) {
+  private _updateFeature(index: number, feature: MosaicCardFeatureConfig) {
     const features = this._config!.features!.concat();
     features[index] = feature;
     const config = { ...this._config!, features };

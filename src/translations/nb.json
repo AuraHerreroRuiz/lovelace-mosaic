@@ -14,7 +14,7 @@
         "secondary_info": "Sekundærinformasjon",
         "use_entity_picture": "Bruk enhetsbilde?"
       },
-      "template": {
+      "tessera": {
         "badge_color": "Badge farge",
         "badge_icon": "Badge ikon",
         "content": "Innhold",

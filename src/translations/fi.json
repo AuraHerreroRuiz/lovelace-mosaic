@@ -14,7 +14,7 @@
         "secondary_info": "Toissijaiset tiedot",
         "use_entity_picture": "Käytä kohteen kuvaa?"
       },
-      "template": {
+      "tessera": {
         "badge_color": "Merkin väri",
         "badge_icon": "Merkin kuvake",
         "content": "Sisältö",

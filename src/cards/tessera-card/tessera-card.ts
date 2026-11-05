@@ -231,7 +231,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       // UnsubscribeFunc is typed `() => void` but resolves a promise that
       // rejects with `not_found` if the subscription is already gone.
       await unsub();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
       if (err.code === "not_found" || err.code === "template_error") {
         // If we get here, the connection was probably already closed. Ignore.
@@ -274,7 +274,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
 
   public getCardSize(): number {
     const featuresPosition =
-      this._config && this._featurePosition(this._config);
+      this._config && this._firstFeaturePosition(this._config);
     const featureRows = this._config ? this._featureRows(this._config) : 0;
 
     const hasContent = Boolean(
@@ -293,6 +293,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
 
   public getGridOptions(): LovelaceGridOptions {
     let columns = 6;
+    const min_columns = 2;
 
     const hasContent = Boolean(
       this._config?.icon ||
@@ -301,16 +302,17 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       this._config?.secondary
     );
 
-    let rows = hasContent ? 1 : 0;
+    let min_rows = hasContent ? 1 : 0;
 
-    const featurePosition = this._config && this._featurePosition(this._config);
+    const firstFeaturePosition
+      = this._config && this._firstFeaturePosition(this._config);
     const featuresCount = this._config?.features?.length || 0;
     if (this._config && featuresCount) {
-      if (featurePosition === "inline") {
+      if (firstFeaturePosition === "inline") {
         columns = 12;
-        rows = 1 + this._featureRows(this._config);
+        min_rows = 1 + this._featureRows(this._config);
       } else {
-        rows += featuresCount;
+        min_rows += featuresCount;
       }
     }
 
@@ -319,7 +321,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
         this._config.primary ||
         (this._config.secondary && !this._config.icon)
       ) {
-        rows++;
+        min_rows++;
       }
     }
     if (this._config?.multiline_secondary) {
@@ -329,7 +331,8 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
     }
     return {
       columns,
-      rows,
+      min_columns,
+      min_rows
     };
   }
 
@@ -364,12 +367,16 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
     );
   }
 
-  private _featurePosition = memoizeOne((config: TesseraCardConfig) => {
+  private _firstFeaturePosition = memoizeOne((config: TesseraCardConfig) => {
     if (config.vertical) {
       return "bottom";
     }
-    return config.features_position || "bottom";
+    return config.first_feature_position || "bottom";
   });
+
+  private _belowFeaturesColumns = memoizeOne((config: TesseraCardConfig) => {
+    return config.below_features_columns || 1;
+  })
 
   private get _supportsInlineFeaturesBelow(): boolean {
     const haVersion = this.hass?.connection?.haVersion;
@@ -386,14 +393,14 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       columns: number;
     } => {
       const features = config.features || [];
-      const featurePosition = this._featurePosition(config);
-
+      const featurePosition = this._firstFeaturePosition(config);
+      const columns = this._belowFeaturesColumns(config)
       if (featurePosition !== "inline") {
-        return { inline: [], below: features, columns: 1 };
+        return { inline: [], below: features, columns: columns };
       }
-      const inline = features.slice(0, 1);
-      const below = inlineFeaturesBelow ? features.slice(1) : [];
-      return { inline, below, columns: Math.min(below.length, 2) };
+      const inlineFeature = features.slice(0, 1);
+      const featuresBelow = inlineFeaturesBelow ? features.slice(1) : [];
+      return { inline: inlineFeature, below: featuresBelow, columns  };
     }
   );
 
@@ -407,7 +414,8 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       if (feature.mosaic_full_width) fullWidthFeatures++;
     }
     return Math.ceil(
-      (featuresBelow.length - fullWidthFeatures) / Math.max(columns, 1) + fullWidthFeatures
+      (featuresBelow.length - fullWidthFeatures) / Math.max(columns, 1) +
+        fullWidthFeatures
     );
   }
 
@@ -433,7 +441,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       "--tile-color": cssColor,
     };
 
-    const featurePosition = this._featurePosition(this._config);
+    const featurePosition = this._firstFeaturePosition(this._config);
     const features = this._featureLayout(
       this._config,
       this._supportsInlineFeaturesBelow

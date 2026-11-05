@@ -4,6 +4,8 @@ import {
   assign,
   boolean,
   enums,
+  min,
+  number,
   object,
   optional,
   string,
@@ -38,7 +40,8 @@ export type TesseraCardConfig = LovelaceCardConfig & {
   icon_double_tap_action?: ActionConfig;
   // Features
   features?: MosaicCardFeatureConfig[];
-  features_position?: "bottom" | "inline";
+  first_feature_position?: "bottom" | "inline";
+  below_features_columns?: number;
   // Entity IDs for template
   entity_id?: string | string[];
   // Backwards compatibility from legacy template card
@@ -84,7 +87,8 @@ export const tesseraCardConfigStruct = assign(
     icon_double_tap_action: optional(actionConfigStruct),
     // Features
     features: optional(array(any())),
-    features_position: optional(enums(["bottom", "inline"])),
+    first_feature_position: optional(enums(["bottom", "inline"])),
+    below_features_columns: optional(min(number(), 1)),
     // Entity IDs for template
     entity_id: optional(union([string(), array(string())])),
     // Backwards compatibility from legacy template card

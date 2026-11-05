@@ -18,7 +18,7 @@
         "picture": "Hình ảnh",
         "picture_helper": "Nếu đặt, nó sẽ thay cho biểu tượng."
       },
-      "template": {
+      "tessera": {
         "area_helper": "Dùng trong bản mẫu và tính năng",
         "area": "Khu vực",
         "badge_color": "Màu huy hiệu",

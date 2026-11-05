@@ -10,7 +10,7 @@
         "secondary_info": "Δευτερεύουσες πληροφορίες",
         "use_entity_picture": "Χρήση εικόνας οντότητας;"
       },
-      "template": {
+      "tessera": {
         "content": "Περιεχόμενο",
         "entity_extra": "Χρησιμοποιείται σε πρότυπα και ενέργειες",
         "multiline_secondary": "Δευτερεύουσες πολλαπλών γραμμών;",

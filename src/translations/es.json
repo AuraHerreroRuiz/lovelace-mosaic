@@ -14,7 +14,7 @@
         "secondary_info": "Información secundaria",
         "use_entity_picture": "¿Usar imagen de entidad?"
       },
-      "template": {
+      "tessera": {
         "badge_color": "Color del distintivo",
         "badge_icon": "Icono del distintivo",
         "content": "Contenido",

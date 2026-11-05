@@ -14,7 +14,7 @@
         "secondary_info": "Informació secundaria",
         "use_entity_picture": "Fer servir la imatge de l'entitat?"
       },
-      "template": {
+      "tessera": {
         "badge_color": "Color de la insígnia",
         "badge_icon": "Icona de la insígnia",
         "content": "Contingut",

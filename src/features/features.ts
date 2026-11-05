@@ -42,6 +42,7 @@ export class MosaicCardFeatures extends LitElement {
     const lastIndex = this.features.length - 1;
     const columns = Math.max(this.columns, 1);
     let columnOffset = 0;
+    this.style.setProperty('--mosaic-feature-columns',String(this.columns))
     return html`
       ${this.features.map((feature, index) => {
         const column = (index + columnOffset) % columns;
@@ -98,8 +99,8 @@ export class MosaicCardFeatures extends LitElement {
       box-sizing: border-box;
       align-content: space-evenly;
     }
-    :host([columns="2"]) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    :not(:host([columns="1"])) {
+      grid-template-columns: repeat(var(--mosaic-feature-columns), minmax(0, 1fr));
     }
     .wide {
       grid-column: 1 / -1;
