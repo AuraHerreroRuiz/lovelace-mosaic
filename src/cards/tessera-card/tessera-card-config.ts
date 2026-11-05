@@ -42,6 +42,7 @@ export type TesseraCardConfig = LovelaceCardConfig & {
   features?: MosaicCardFeatureConfig[];
   first_feature_position?: "bottom" | "inline";
   bottom_features_columns?: number;
+  bottom_features_divisor?: "visible" | "invisible" | "disabled";
   // Entity IDs for template
   entity_id?: string | string[];
   // Backwards compatibility from legacy template card
@@ -89,6 +90,9 @@ export const tesseraCardConfigStruct = assign(
     features: optional(array(any())),
     first_feature_position: optional(enums(["bottom", "inline"])),
     bottom_features_columns: optional(min(number(), 1)),
+    bottom_features_divisor: optional(
+      enums(["visible", "invisible", "disabled"])
+    ),
     // Entity IDs for template
     entity_id: optional(union([string(), array(string())])),
     // Backwards compatibility from legacy template card

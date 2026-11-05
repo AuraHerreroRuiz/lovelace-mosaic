@@ -257,11 +257,22 @@ export class MosaicTesseraCardEditor
         },
         {
           name: "bottom_features_columns",
+          required: true,
           selector: {
             number: {
               slider_ticks: true,
               min: 1,
               max: 5,
+            },
+          },
+        },
+        {
+          name: "bottom_features_divisor",
+          required: true,
+          selector: {
+            select: {
+              mode: "box",
+              options: ["visible", "invisible", "disabled"],
             },
           },
         },
@@ -332,10 +343,14 @@ export class MosaicTesseraCardEditor
       content_layout: this._config.vertical ? "vertical" : "horizontal",
     };
 
+    // Defaults
+
     // Default features position to bottom and force it to bottom in vertical mode
     if (!data.first_feature_position || data.vertical) {
       data.first_feature_position = "bottom";
     }
+    if (!data.bottom_features_columns) data.bottom_features_columns = 2;
+    if (!data.bottom_features_divisor) data.bottom_features_divisor = "visible";
 
     const featuresSchema = this._featuresSchema(
       this.hass.localize,

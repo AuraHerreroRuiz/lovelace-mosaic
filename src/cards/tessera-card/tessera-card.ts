@@ -309,9 +309,9 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
     const featuresCount = this._config?.features?.length || 0;
     if (featuresCount > 0 && firstFeaturePosition === "inline") {
       columns = 12;
-      min_rows = 1
+      min_rows = 1;
     }
-    min_rows += this._config && this._featureRows(this._config) || 0
+    min_rows += (this._config && this._featureRows(this._config)) || 0;
 
     if (this._config?.vertical) {
       if (
@@ -444,6 +444,8 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
 
     const featureContext = this._featureContext(this._config);
 
+    const divisorDisplay = this._config.bottom_features_divisor;
+
     const featureOnly =
       (features.inline.length > 0 || features.below.length > 0) &&
       !icon &&
@@ -462,10 +464,11 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
 
     const containerClasses = classMap({
       horizontal: firstFeaturePosition === "inline",
-      "has-features-below":
-        firstFeaturePosition === "inline" && features.below.length > 0,
+      "has-features-below": features.below.length > 0,
       "fixed-height": fixedInfoHeight,
       "feature-only": featureOnly,
+      divisor: divisorDisplay === "visible", // TODO Variable here from the config.
+      "features-divided": divisorDisplay === "visible" || divisorDisplay ==="invisible"
     });
 
     const contentClasses = classMap({
@@ -762,15 +765,22 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       .container.horizontal:not(.fixed-height) .features-inline {
         --feature-height: var(--ha-space-9, 36px);
       }
-      .container.has-features-below .features-below {
+      .container.has-features-below.features-divided .features-below {
+        /* TODO Allow modification of --ha-space-1 to -10 */
         --ha-card-feature-column-gap: calc(
-          var(--column-gap, 0px) + var(--ha-space-3, 12px) * 2
+          var(--column-gap, 0px) + (var(--ha-space-3, 12px) * 2)
         );
+        --ha-card-feature-divider-inset: calc(
+          (var(--column-gap, 0px) / 2) + var(--ha-space-3, 12px)
+        );
+      }
+      .container.has-features-below.features-divided.divisor .features-below {
         --ha-card-feature-divider: 1px solid
           var(--ha-color-border-neutral-quiet);
-        --ha-card-feature-divider-inset: calc(
-          var(--ha-space-3, 12px) + var(--column-gap, 0px) / 2
-        );
+      }
+      .container.has-features-below.features-divided:not(.divisor)
+        .features-below {
+        --ha-card-feature-divider: 1px solid transparent;
       }
       .container.feature-only {
         justify-content: flex-end;
