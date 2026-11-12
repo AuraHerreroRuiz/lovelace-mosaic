@@ -18,8 +18,8 @@ import setupCustomlocalize from "../../localize";
 import {
   GENERIC_HELPERS,
   GENERIC_LABELS,
-} from "../../utils/form/generic-fields";
-import { HaFormSchema } from "../../utils/form/ha-form";
+} from "../../ha/components/ha-form/generic-fields";
+import { HaFormSchema } from "../../ha/components/ha-form/types";
 import { loadHaComponents } from "../../utils/loader";
 import {
   EditDetailElementEvent,
@@ -34,7 +34,7 @@ import {
 } from "./tessera-card-config";
 import { TESSERA_CARD_EDTIOR_NAME } from "./const";
 import { MosaicCardFeatureConfig } from "../../features/types";
-
+import "../../features/editor";
 export const TESSERA_CARD_LABELS = [
   "area",
   "badge_color",
@@ -45,7 +45,7 @@ export const TESSERA_CARD_LABELS = [
   "primary",
   "secondary",
   "multiline_secondary",
-  "bottom_features_divider"
+  "bottom_features_divider",
 ];
 
 export const TILE_LABELS = [
@@ -60,7 +60,7 @@ export const TESSERA_CARD_HELPERS = [
   "area",
   "entity",
   "badge_text",
-  "multiline_secondary"
+  "multiline_secondary",
 ];
 
 @customElement(TESSERA_CARD_EDTIOR_NAME)
@@ -277,7 +277,7 @@ export class MosaicTesseraCardEditor
                 label: customLocalize(
                   `editor.card.tessera.bottom_features_divider_options.${value}`
                 ),
-                value
+                value,
               })),
             },
           },

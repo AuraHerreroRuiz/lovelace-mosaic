@@ -6,7 +6,7 @@ import setupCustomlocalize from "../../localize";
 import {
   GENERIC_HELPERS,
   GENERIC_LABELS,
-} from "../../utils/form/generic-fields";
+} from "../../ha/components/ha-form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { loadHaComponents } from "../../utils/loader";
 import {
