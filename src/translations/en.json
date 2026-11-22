@@ -36,7 +36,7 @@
         "primary": "Primary information",
         "secondary": "Secondary information",
         "features_position": "First feature position",
-        "bottom_features_columns": "Number of features per row",
+        "bottom_features_columns": "Bottom feature columns",
         "bottom_features_divider": "Bottom features divider",
         "bottom_features_divider_options": {
           "visible": "Visible",
