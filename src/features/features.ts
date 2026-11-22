@@ -3,10 +3,10 @@ import { customElement, property } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
 import type { HomeAssistant } from "../ha/types";
 import type {
+  LovelaceCardFeatureConfig,
   LovelaceCardFeatureContext,
   LovelaceCardFeaturePosition,
 } from "../ha/panels/lovelace/card-features/types";
-import { MosaicCardFeatureConfig } from "./types";
 
 /**
  * Mossaic tile feature component
@@ -25,9 +25,11 @@ export class MosaicCardFeatures extends LitElement {
 
   @property({ attribute: false }) public context!: LovelaceCardFeatureContext;
 
-  @property({ attribute: false }) public features?: MosaicCardFeatureConfig[];
+  @property({ attribute: false }) public features?: LovelaceCardFeatureConfig[];
 
   @property({ attribute: false }) public color?: string;
+
+  @property({ attribute: false }) public row_layout?: number[][];
 
   @property({ attribute: false })
   public position?: LovelaceCardFeaturePosition;
@@ -39,31 +41,34 @@ export class MosaicCardFeatures extends LitElement {
     if (!this.features) {
       return nothing;
     }
-    const lastIndex = this.features.length - 1;
     const columns = Math.max(this.columns, 1);
-    let columnOffset = 0;
-    this.style.setProperty('--mosaic-feature-columns',String(this.columns))
+    this.style.setProperty("--mosaic-feature-columns", String(columns));
+    const lastIndex = this.features.length - 1;
+    const lastFeatureSpan = columns - (lastIndex % columns);
+    const { gridAreaTemplate, dividedFeatureIndeces } = this.calculateRowLayout(
+      this.row_layout
+    );
+    this.style.setProperty("--mosaic-grid-feature-areas", gridAreaTemplate);
+    this.style.setProperty(
+      "--mosaic-last-feature-end",
+      `span ${lastFeatureSpan}`
+    );
     return html`
       ${this.features.map((feature, index) => {
-        const column = (index + columnOffset) % columns;
-        let fullWidth = false;
-        if (feature.mosaic_full_width && (column !== 0 || index == lastIndex)) {
-          console.warn(
-            `${index == lastIndex ? `The ${lastIndex == 0 ? "first" : "last"} feature` : "A feature not in the first column"} cannot have mosaic_full_width set to true.`,
-            this
-          );
-        } else if (feature.mosaic_full_width) {
-          columnOffset += columns - 1;
-          fullWidth = true;
-        } else if (column === 0 && index === lastIndex) {
-          fullWidth = true;
+        const column = index % columns;
+        let gridAreaStyle;
+        if (this.features?.length !== 1 && this.row_layout) {
+          gridAreaStyle = "grid-area: bottom-feature-" + index;
         }
         return html`
           <hui-card-feature
             class=${classMap({
-              divided: column > 0,
-              wide: fullWidth,
+              divided:
+                (dividedFeatureIndeces.has(index) &&
+                  this.row_layout !== undefined) ||
+                (column > 0 && this.row_layout === undefined),
             })}
+            style=${gridAreaStyle}
             .hass=${this.hass}
             .context=${this.context}
             .color=${this.color}
@@ -73,6 +78,41 @@ export class MosaicCardFeatures extends LitElement {
         `;
       })}
     `;
+  }
+
+  private calculateRowLayout(row_layout: number[][] | undefined): {
+    gridAreaTemplate: string;
+    dividedFeatureIndeces: Set<number>;
+  } {
+    const dividedIndeces: Set<number> = new Set();
+
+    if (row_layout === undefined) {
+      return {
+        gridAreaTemplate: "unset",
+        dividedFeatureIndeces: dividedIndeces,
+      };
+    }
+
+    let calculatedTemplate = "";
+    for (const row of row_layout) {
+      let rowTemplate = "";
+      for (const feature of row) {
+        if (feature < 0 || !Number.isSafeInteger(feature)) {
+          rowTemplate += `. `;
+          continue;
+        }
+        rowTemplate += `bottom-feature-${feature - 1} `;
+        if (feature !== row[0]) {
+          // Add .divided to all features after the first on in a row, if any
+          dividedIndeces.add(feature - 1);
+        }
+      }
+      calculatedTemplate += `"${rowTemplate.trim()}"\n`;
+    }
+    return {
+      gridAreaTemplate: calculatedTemplate,
+      dividedFeatureIndeces: dividedIndeces,
+    };
   }
 
   static styles = css`
@@ -94,16 +134,17 @@ export class MosaicCardFeatures extends LitElement {
       position: relative;
       width: 100%;
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: repeat(
+        var(--mosaic-feature-columns),
+        minmax(0, 1fr)
+      );
       gap: var(--ha-card-feature-gap, 12px) var(--feature-column-gap);
+      grid-template-areas: var(--mosaic-grid-feature-areas);
       box-sizing: border-box;
       align-content: space-evenly;
     }
-    :not(:host([columns="1"])) {
-      grid-template-columns: repeat(var(--mosaic-feature-columns), minmax(0, 1fr));
-    }
-    .wide {
-      grid-column: 1 / -1;
+    hui-card-feature:last-child {
+      grid-column-end: var(--mosaic-last-feature-end);
     }
     /* pull the divider out of the column and into the middle of the gutter */
     .divided {

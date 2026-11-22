@@ -33,8 +33,6 @@ import {
   tesseraCardConfigStruct,
 } from "./tessera-card-config";
 import { TESSERA_CARD_EDTIOR_NAME } from "./const";
-import { MosaicCardFeatureConfig } from "../../features/types";
-import "../../features/editor";
 export const TESSERA_CARD_LABELS = [
   "area",
   "badge_color",
@@ -468,12 +466,12 @@ export class MosaicTesseraCardEditor
       context: featureContext,
       type: "feature",
     } as EditSubElementEvent<
-      MosaicCardFeatureConfig,
+      LovelaceCardFeatureConfig,
       LovelaceCardFeatureContext
     >);
   }
 
-  private _updateFeature(index: number, feature: MosaicCardFeatureConfig) {
+  private _updateFeature(index: number, feature: LovelaceCardFeatureConfig) {
     const features = this._config!.features!.concat();
     features[index] = feature;
     const config = { ...this._config!, features };

@@ -21,6 +21,7 @@ import {
   RenderTemplateResult,
   subscribeRenderTemplate,
   ActionHandlerOptions,
+  LovelaceCardFeatureConfig,
 } from "../../ha";
 import { computeCssColor } from "../../ha/common/color/compute-color";
 import { isTemplate } from "../../ha/common/string/has-template";
@@ -31,7 +32,6 @@ import { getWeatherSvgIcon } from "../../utils/icons/weather-icon";
 import { weatherSVGStyles } from "../../utils/weather";
 import { TESSERA_CARD_EDTIOR_NAME, TESSERA_CARD_NAME } from "./const";
 import "../../features/features";
-import { MosaicCardFeatureConfig } from "../../features/types";
 
 export const getEntityDefaultTileIconAction = (entityId: string) => {
   const domain = computeDomain(entityId);
@@ -371,45 +371,49 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
     return config.first_feature_position || "bottom";
   });
 
-  private get _supportsInlineFeaturesBelow(): boolean {
-    const haVersion = this.hass?.connection?.haVersion;
-    return Boolean(haVersion && atLeastHaVersion(haVersion, 2026, 9));
-  }
-
   private _featureLayout = memoizeOne(
     (
-      config: TesseraCardConfig,
-      inlineFeaturesBelow: boolean
+      config: TesseraCardConfig
     ): {
-      inline: MosaicCardFeatureConfig[];
-      below: MosaicCardFeatureConfig[];
+      inline: LovelaceCardFeatureConfig[];
+      below: LovelaceCardFeatureConfig[];
       columns: number;
+      rowsLayoutNumber: number | undefined;
     } => {
       const features = config.features || [];
       const featurePosition = this._firstFeaturePosition(config);
       const columns = config.bottom_features_columns || 1;
+      const rowsLayoutNumber = config.bottom_features_rows?.length;
       if (featurePosition !== "inline") {
-        return { inline: [], below: features, columns: columns };
+        return {
+          inline: [],
+          below: features,
+          columns: columns,
+          rowsLayoutNumber: rowsLayoutNumber,
+        };
       }
       const inlineFeature = features.slice(0, 1);
-      const featuresBelow = inlineFeaturesBelow ? features.slice(1) : [];
-      return { inline: inlineFeature, below: featuresBelow, columns };
+      const featuresBelow = features.slice(1);
+      return {
+        inline: inlineFeature,
+        below: featuresBelow,
+        columns,
+        rowsLayoutNumber: rowsLayoutNumber,
+      };
     }
   );
 
   private _featureRows(config: TesseraCardConfig): number {
-    const { below: featuresBelow, columns } = this._featureLayout(
-      config,
-      this._supportsInlineFeaturesBelow
-    );
-    let fullWidthFeatures = 0;
-    for (const feature of featuresBelow) {
-      if (feature.mosaic_full_width) fullWidthFeatures++;
+    const {
+      below: featuresBelow,
+      columns,
+      rowsLayoutNumber,
+    } = this._featureLayout(config);
+    if (rowsLayoutNumber === undefined) {
+      return Math.ceil(featuresBelow.length / Math.max(columns, 1));
+    } else {
+      return rowsLayoutNumber;
     }
-    return Math.ceil(
-      (featuresBelow.length - fullWidthFeatures) / Math.max(columns, 1) +
-        fullWidthFeatures
-    );
   }
 
   protected render() {
@@ -435,10 +439,8 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
     };
 
     const firstFeaturePosition = this._firstFeaturePosition(this._config);
-    const features = this._featureLayout(
-      this._config,
-      this._supportsInlineFeaturesBelow
-    );
+    const featureLayout = this._config.bottom_features_rows;
+    const features = this._featureLayout(this._config);
 
     const multilineSecondary = this._config.multiline_secondary;
 
@@ -600,6 +602,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
                   .hass=${this.hass}
                   .context=${featureContext}
                   .color=${cssColor}
+                  .row_layout=${featureLayout}
                   .features=${features.below}
                   .position=${"bottom"}
                 ></mosaic-card-features>

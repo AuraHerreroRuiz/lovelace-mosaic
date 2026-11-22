@@ -10,10 +10,15 @@ import {
   optional,
   string,
   union,
+  nullable
 } from "superstruct";
-import { ActionConfig, actionConfigStruct, LovelaceCardConfig } from "../../ha";
+import {
+  ActionConfig,
+  actionConfigStruct,
+  LovelaceCardConfig,
+  LovelaceCardFeatureConfig,
+} from "../../ha";
 import { lovelaceCardConfigStruct } from "../../config/lovelace-card-config";
-import { MosaicCardFeatureConfig } from "../../features/types";
 
 export type TesseraCardConfig = LovelaceCardConfig & {
   entity?: string;
@@ -39,10 +44,11 @@ export type TesseraCardConfig = LovelaceCardConfig & {
   icon_hold_action?: ActionConfig;
   icon_double_tap_action?: ActionConfig;
   // Features
-  features?: MosaicCardFeatureConfig[];
+  features?: LovelaceCardFeatureConfig[];
   first_feature_position?: "bottom" | "inline";
   bottom_features_columns?: number;
   bottom_features_divider?: "visible" | "invisible" | "disabled";
+  bottom_features_rows?: number[][];
   // Entity IDs for template
   entity_id?: string | string[];
   // Backwards compatibility from legacy template card
@@ -93,6 +99,7 @@ export const tesseraCardConfigStruct = assign(
     bottom_features_divider: optional(
       enums(["visible", "invisible", "disabled"])
     ),
+    bottom_features_rows: optional(array(array((nullable(min(number(), 1)))))),
     // Entity IDs for template
     entity_id: optional(union([string(), array(string())])),
     // Backwards compatibility from legacy template card
