@@ -770,7 +770,6 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
         --feature-height: var(--ha-space-9, 36px);
       }
       .container.has-features-below.features-divided .features-below {
-        /* TODO Allow modification of --ha-space-1 to -10 */
         --ha-card-feature-column-gap: calc(
           var(--column-gap, 0px) + (var(--ha-space-3, 12px) * 2)
         );
