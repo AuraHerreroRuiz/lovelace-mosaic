@@ -1,6 +1,7 @@
 services:
   developer-environment:
     image: mcr.microsoft.com/devcontainers/typescript-node:22
+    pull_policy: weekly
     command: sleep infinity
     network_mode: service:test-frontend
     depends_on:
@@ -10,7 +11,9 @@ services:
   test-frontend:
     build:
       dockerfile: ./test_ha.containerfile
+      pull: true
     restart: unless-stopped
+    pull_policy: build
     environment:
       TZ: Europe/Amsterdam
     volumes:

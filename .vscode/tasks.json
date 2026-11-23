@@ -1,0 +1,100 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "npm",
+			"script": "build",
+			"group": "build",
+			"label": "Build with vite",
+			"detail": "Build to dist/mosaic.js",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "dedicated",
+				"showReuseMessage": false,
+				"clear": true
+			},
+			"problemMatcher": [
+				{
+					"owner": "typescript",
+					"source": "Vite",
+					"fileLocation": [
+						"relative",
+						"${workspaceFolder}"
+					],
+					"severity": "error",
+					"applyTo": "allDocuments",
+					"background": {
+						"activeOnStart": true
+					},
+					"pattern": [
+						{
+							"regexp": "^\\[(.*)]\\s(.*)",
+							"message": 2
+						},
+						{
+							"regexp": "\\s*╭─\\[ (.*):(\\d+):(\\d+) ]",
+							"file": 1,
+							"line": 2,
+							"column": 3
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": "npm",
+			"script": "start",
+			"runOptions": {
+				"runOn": "folderOpen",
+				"instanceLimit": 1
+			},
+			"isBackground": true,
+			"group": "test",
+			"label": "Vite preview",
+			"detail": "Serve mosaic to use with the homeassistant test server",
+			"problemMatcher": [
+				{
+					"owner": "vite",
+					"source": "Vite",
+					"fileLocation": [
+						"relative",
+						"${workspaceFolder}"
+					],
+					"severity": "error",
+					"applyTo": "allDocuments",
+					"background": {
+						"activeOnStart": true,
+						"beginsPattern": {
+							"regexp": "^\\[build] build started..."
+						},
+						"endsPattern": {
+							"regexp": "^\\[build]\\s(?:(?:─+╯)|(?:built in [\\w]*\\.))"
+						}
+					},
+					"pattern": [
+						{
+							"regexp": "^\\[build] \\[(.*)]\\s(.*)",
+							"message": 2
+						},
+						{
+							"regexp": "\\[build] \\s*╭─\\[ (.*):(\\d+):(\\d+) ]",
+							"file": 1,
+							"line": 2,
+							"column": 3
+						}
+					]
+				}
+			],
+			"presentation": {
+				"echo": true,
+				"reveal": "never",
+				"focus": false,
+				"panel": "dedicated",
+				"showReuseMessage": false,
+				"clear": false
+			}
+		}
+	]
+}

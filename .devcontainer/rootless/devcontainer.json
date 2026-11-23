@@ -29,7 +29,9 @@
         "dbaeumer.vscode-eslint",
         "esbenp.prettier-vscode",
         "runem.lit-plugin",
-        "yeion7.styled-global-variables-autocomplete"
+        "yeion7.styled-global-variables-autocomplete",
+        "webpro.vscode-knip",
+        "streetsidesoftware.code-spell-checker"
       ],
       "settings": {
         "files.eol": "\n",
