@@ -14,7 +14,7 @@
         "secondary_info": "Второстепенная информация",
         "use_entity_picture": "Использовать изображение объекта?"
       },
-      "template": {
+      "tessera": {
         "badge_color": "Цвет значка",
         "badge_icon": "Иконка значка",
         "content": "Содержимое",

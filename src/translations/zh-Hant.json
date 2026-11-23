@@ -14,7 +14,7 @@
         "secondary_info": "次要訊息",
         "use_entity_picture": "使用實體圖片?"
       },
-      "template": {
+      "tessera": {
         "badge_color": "角標顏色",
         "badge_icon": "角標圖示",
         "content": "內容",

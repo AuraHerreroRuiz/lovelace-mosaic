@@ -1,4 +1,4 @@
-import { Selector } from "./ha-selector";
+import { Selector } from "../ha-selector/types";
 
 interface HaDurationData {
   hours?: number;

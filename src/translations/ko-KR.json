@@ -13,7 +13,7 @@
         "secondary_info": "보조 정보",
         "use_entity_picture": "엔티티 사진 사용"
       },
-      "template": {
+      "tessera": {
         "badge_color": "뱃지 색",
         "badge_icon": "뱃지 아이콘",
         "content": "내용",

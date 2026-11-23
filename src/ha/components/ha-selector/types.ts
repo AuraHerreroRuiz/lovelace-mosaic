@@ -1,4 +1,4 @@
-import { ActionConfig, EntityNameSelector } from "../../ha";
+import { ActionConfig, EntityNameSelector } from "../..";
 
 export type Selector =
   | ActionSelector

@@ -6,7 +6,7 @@ import setupCustomlocalize from "../../localize";
 import {
   GENERIC_HELPERS,
   GENERIC_LABELS,
-} from "../../utils/form/generic-fields";
+} from "../../ha/components/ha-form/generic-fields";
 import { HaFormSchema } from "../../utils/form/ha-form";
 import { loadHaComponents } from "../../utils/loader";
 import {
@@ -105,7 +105,7 @@ export class MosaicTesseraBadgeEditor
       return customLocalize(`editor.card.generic.${schema.name}`);
     }
     if (TEMPLATE_BADGE_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.template.${schema.name}`);
+      return customLocalize(`editor.card.tessera.${schema.name}`);
     }
     return this.hass!.localize(
       `ui.panel.lovelace.editor.card.generic.${schema.name}`
@@ -121,7 +121,7 @@ export class MosaicTesseraBadgeEditor
       return customLocalize(`editor.card.generic.${schema.name}_helper`);
     }
     if (TEMPLATE_BADGE_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.template.${schema.name}_helper`);
+      return customLocalize(`editor.card.tessera.${schema.name}_helper`);
     }
     return undefined;
   };

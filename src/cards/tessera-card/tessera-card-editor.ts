@@ -18,8 +18,8 @@ import setupCustomlocalize from "../../localize";
 import {
   GENERIC_HELPERS,
   GENERIC_LABELS,
-} from "../../utils/form/generic-fields";
-import { HaFormSchema } from "../../utils/form/ha-form";
+} from "../../ha/components/ha-form/generic-fields";
+import { HaFormSchema } from "../../ha/components/ha-form/types";
 import { loadHaComponents } from "../../utils/loader";
 import {
   EditDetailElementEvent,
@@ -33,27 +33,28 @@ import {
   tesseraCardConfigStruct,
 } from "./tessera-card-config";
 import { TESSERA_CARD_EDTIOR_NAME } from "./const";
-
-export const TEMPLATE_CARD_LABELS = [
+export const TESSERA_CARD_LABELS = [
   "area",
   "badge_color",
   "badge_icon",
   "badge_text",
+  "features_position",
+  "bottom_features_columns",
   "primary",
   "secondary",
   "multiline_secondary",
+  "bottom_features_divider",
 ];
 
 export const TILE_LABELS = [
   "content_layout",
   "vertical",
-  "features_position",
   "icon_tap_action",
   "icon_hold_action",
   "icon_double_tap_action",
 ];
 
-export const TEMPLATE_CARD_HELPERS = [
+export const TESSERA_CARD_HELPERS = [
   "area",
   "entity",
   "badge_text",
@@ -223,20 +224,24 @@ export class MosaicTesseraCardEditor
   );
 
   private _featuresSchema = memoizeOne(
-    (localize: LocalizeFunc, vertical: boolean) =>
+    (
+      hassLocalize: LocalizeFunc,
+      customLocalize: LocalizeFunc,
+      vertical: boolean
+    ) =>
       [
         {
-          name: "features_position",
+          name: "first_feature_position",
           required: true,
           selector: {
             select: {
               mode: "box",
               options: ["bottom", "inline"].map((value) => ({
-                label: localize(
+                label: hassLocalize(
                   `ui.panel.lovelace.editor.card.tile.features_position_options.${value}`
                 ),
-                description: localize(
-                  `ui.panel.lovelace.editor.card.tile.features_position_options.${value}_description`
+                description: customLocalize(
+                  `editor.card.tessera.first_feature_position_option_description.${value}`
                 ),
                 value,
                 image: {
@@ -245,6 +250,32 @@ export class MosaicTesseraCardEditor
                   flip_rtl: true,
                 },
                 disabled: vertical && value === "inline",
+              })),
+            },
+          },
+        },
+        {
+          name: "bottom_features_columns",
+          required: true,
+          selector: {
+            number: {
+              slider_ticks: true,
+              min: 1,
+              max: 5,
+            },
+          },
+        },
+        {
+          name: "bottom_features_divider",
+          required: true,
+          selector: {
+            select: {
+              mode: "box",
+              options: ["visible", "invisible", "disabled"].map((value) => ({
+                label: customLocalize(
+                  `editor.card.tessera.bottom_features_divider_options.${value}`
+                ),
+                value,
               })),
             },
           },
@@ -261,8 +292,8 @@ export class MosaicTesseraCardEditor
     if (GENERIC_LABELS.includes(schema.name)) {
       return customLocalize(`editor.card.generic.${schema.name}`);
     }
-    if (TEMPLATE_CARD_LABELS.includes(schema.name)) {
-      return customLocalize(`editor.card.template.${schema.name}`);
+    if (TESSERA_CARD_LABELS.includes(schema.name)) {
+      return customLocalize(`editor.card.tessera.${schema.name}`);
     }
     if (TILE_LABELS.includes(schema.name)) {
       return this.hass!.localize(
@@ -282,8 +313,8 @@ export class MosaicTesseraCardEditor
     if (GENERIC_HELPERS.includes(schema.name)) {
       return customLocalize(`editor.card.generic.${schema.name}_helper`);
     }
-    if (TEMPLATE_CARD_HELPERS.includes(schema.name)) {
-      return customLocalize(`editor.card.template.${schema.name}_helper`);
+    if (TESSERA_CARD_HELPERS.includes(schema.name)) {
+      return customLocalize(`editor.card.tessera.${schema.name}_helper`);
     }
     return undefined;
   };
@@ -316,13 +347,18 @@ export class MosaicTesseraCardEditor
       content_layout: this._config.vertical ? "vertical" : "horizontal",
     };
 
+    // Defaults
+
     // Default features position to bottom and force it to bottom in vertical mode
-    if (!data.features_position || data.vertical) {
-      data.features_position = "bottom";
+    if (!data.first_feature_position || data.vertical) {
+      data.first_feature_position = "bottom";
     }
+    if (!data.bottom_features_columns) data.bottom_features_columns = 2;
+    if (!data.bottom_features_divider) data.bottom_features_divider = "visible";
 
     const featuresSchema = this._featuresSchema(
       this.hass.localize,
+      customLocalize,
       data.content_layout === "vertical"
     );
 

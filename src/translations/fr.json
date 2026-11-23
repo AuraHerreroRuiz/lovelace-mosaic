@@ -18,7 +18,7 @@
         "secondary_info": "Information secondaire",
         "use_entity_picture": "Utiliser l'image de l'entité ?"
       },
-      "template": {
+      "tessera": {
         "area": "Pièce",
         "area_helper": "Utilisée dans les modèles et les fonctionnalités",
         "badge": "Badge",

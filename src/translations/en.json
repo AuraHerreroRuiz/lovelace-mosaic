@@ -18,7 +18,7 @@
         "picture": "Picture",
         "picture_helper": "If set, it will replace the icon."
       },
-      "template": {
+      "tessera": {
         "area_helper": "Used in templates and features",
         "area": "Area",
         "badge_color": "Badge color",
@@ -34,7 +34,19 @@
         "multiline_secondary_helper": "The card may be taller to fit the text and will not always align with the grid system.",
         "multiline_secondary": "Allow multiline secondary information",
         "primary": "Primary information",
-        "secondary": "Secondary information"
+        "secondary": "Secondary information",
+        "features_position": "First feature position",
+        "bottom_features_columns": "Bottom feature columns",
+        "bottom_features_divider": "Bottom features divider",
+        "bottom_features_divider_options": {
+          "visible": "Visible",
+          "invisible": "Invisible",
+          "disabled": "Disabled"
+        },
+        "first_feature_position_option_description": {
+          "bottom": "Display all features below",
+          "inline": "Display the first feature inline"
+        }
       },
       "empty": {
         "no_config_options": "This card has no config options."

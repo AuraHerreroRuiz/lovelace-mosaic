@@ -4,13 +4,20 @@ import {
   assign,
   boolean,
   enums,
+  min,
+  number,
   object,
   optional,
   string,
   union,
+  nullable
 } from "superstruct";
-import { ActionConfig, actionConfigStruct, LovelaceCardConfig } from "../../ha";
-import { LovelaceCardFeatureConfig } from "../../ha/panels/lovelace/card-features/types";
+import {
+  ActionConfig,
+  actionConfigStruct,
+  LovelaceCardConfig,
+  LovelaceCardFeatureConfig,
+} from "../../ha";
 import { lovelaceCardConfigStruct } from "../../config/lovelace-card-config";
 
 export type TesseraCardConfig = LovelaceCardConfig & {
@@ -38,7 +45,10 @@ export type TesseraCardConfig = LovelaceCardConfig & {
   icon_double_tap_action?: ActionConfig;
   // Features
   features?: LovelaceCardFeatureConfig[];
-  features_position?: "bottom" | "inline";
+  first_feature_position?: "bottom" | "inline";
+  bottom_features_columns?: number;
+  bottom_features_divider?: "visible" | "invisible" | "disabled";
+  bottom_features_rows?: number[][];
   // Entity IDs for template
   entity_id?: string | string[];
   // Backwards compatibility from legacy template card
@@ -84,7 +94,12 @@ export const tesseraCardConfigStruct = assign(
     icon_double_tap_action: optional(actionConfigStruct),
     // Features
     features: optional(array(any())),
-    features_position: optional(enums(["bottom", "inline"])),
+    first_feature_position: optional(enums(["bottom", "inline"])),
+    bottom_features_columns: optional(min(number(), 1)),
+    bottom_features_divider: optional(
+      enums(["visible", "invisible", "disabled"])
+    ),
+    bottom_features_rows: optional(array(array((nullable(min(number(), 1)))))),
     // Entity IDs for template
     entity_id: optional(union([string(), array(string())])),
     // Backwards compatibility from legacy template card

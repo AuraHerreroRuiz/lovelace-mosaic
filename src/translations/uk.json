@@ -13,7 +13,7 @@
         "secondary_info": "Додаткова інформація",
         "use_entity_picture": "Використовувати зображення сутності?"
       },
-      "template": {
+      "tessera": {
         "badge_color": "Колір значка",
         "badge_icon": "Іконка значка",
         "content": "Вміст",

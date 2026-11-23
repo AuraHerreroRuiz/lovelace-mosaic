@@ -14,7 +14,7 @@
         "secondary_info": "Sekundäre Information",
         "use_entity_picture": "Entitätsbild verwenden?"
       },
-      "template": {
+      "tessera": {
         "badge_color": "Badge-Farbe",
         "badge_icon": "Badge-Icon",
         "content": "Inhalt",
