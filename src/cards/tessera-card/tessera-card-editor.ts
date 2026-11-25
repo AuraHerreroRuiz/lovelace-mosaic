@@ -38,7 +38,7 @@ export const TESSERA_CARD_LABELS = [
   "badge_color",
   "badge_icon",
   "badge_text",
-  "features_position",
+  "first_feature_position",
   "bottom_features_columns",
   "primary",
   "secondary",
