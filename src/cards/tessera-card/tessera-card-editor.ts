@@ -3,6 +3,7 @@ import { customElement, property, state } from "lit/decorators.js";
 import memoizeOne from "memoize-one";
 import { assert } from "superstruct";
 import {
+  atLeastHaVersion,
   fireEvent,
   HASSDomEvent,
   LocalizeFunc,
@@ -37,7 +38,7 @@ export const TESSERA_CARD_LABELS = [
   "badge_color",
   "badge_icon",
   "badge_text",
-  "features_position",
+  "first_feature_position",
   "bottom_features_columns",
   "primary",
   "secondary",
@@ -117,7 +118,9 @@ export class MosaicTesseraCardEditor
           schema: [
             { name: "primary", selector: { template: {} } },
             { name: "secondary", selector: { template: {} } },
+            { name: "", type: "divider" },
             { name: "color", selector: { template: {} } },
+            { name: "", type: "divider" },
             { name: "icon", selector: { template: {} } },
             { name: "picture", selector: { template: {} } },
           ],
@@ -220,7 +223,8 @@ export class MosaicTesseraCardEditor
     (
       hassLocalize: LocalizeFunc,
       customLocalize: LocalizeFunc,
-      vertical: boolean
+      vertical: boolean,
+      supportsVisibleSelectorProperty: boolean
     ) =>
       [
         {
@@ -261,6 +265,15 @@ export class MosaicTesseraCardEditor
         {
           name: "bottom_features_divider",
           required: true,
+          ...(supportsVisibleSelectorProperty
+            ? ({
+                visible: {
+                  field: "bottom_features_columns",
+                  operator: "not_eq",
+                  value: 1,
+                },
+              } as const)
+            : []),
           selector: {
             select: {
               mode: "box",
@@ -273,6 +286,8 @@ export class MosaicTesseraCardEditor
             },
           },
         },
+        { name: "", type: "divider" },
+        { name: "features", type: "constant" },
       ] as const satisfies readonly HaFormSchema[]
   );
 
@@ -348,7 +363,8 @@ export class MosaicTesseraCardEditor
     const featuresSchema = this._featuresSchema(
       this.hass.localize,
       customLocalize,
-      data.content_layout === "vertical"
+      data.content_layout === "vertical",
+      atLeastHaVersion(this.hass.connection.haVersion, 2026, 10)
     );
 
     const featureContext = this._featureContext(this._config);
