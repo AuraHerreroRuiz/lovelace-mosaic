@@ -3,6 +3,7 @@ import { customElement, property, state } from "lit/decorators.js";
 import memoizeOne from "memoize-one";
 import { assert } from "superstruct";
 import {
+  atLeastHaVersion,
   fireEvent,
   HASSDomEvent,
   LocalizeFunc,
@@ -220,7 +221,8 @@ export class MosaicTesseraCardEditor
     (
       hassLocalize: LocalizeFunc,
       customLocalize: LocalizeFunc,
-      vertical: boolean
+      vertical: boolean,
+      supportsVisibleSelectorProperty: boolean
     ) =>
       [
         {
@@ -261,6 +263,15 @@ export class MosaicTesseraCardEditor
         {
           name: "bottom_features_divider",
           required: true,
+          ...(supportsVisibleSelectorProperty
+            ? ({
+                visible: {
+                  field: "bottom_features_columns",
+                  operator: "not_eq",
+                  value: 1,
+                },
+              } as const)
+            : []),
           selector: {
             select: {
               mode: "box",
@@ -348,7 +359,8 @@ export class MosaicTesseraCardEditor
     const featuresSchema = this._featuresSchema(
       this.hass.localize,
       customLocalize,
-      data.content_layout === "vertical"
+      data.content_layout === "vertical",
+      atLeastHaVersion(this.hass.connection.haVersion, 2026, 10)
     );
 
     const featureContext = this._featureContext(this._config);
