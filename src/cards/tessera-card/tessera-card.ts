@@ -9,7 +9,6 @@ import hash from "object-hash/dist/object_hash";
 import {
   actionHandler,
   ActionHandlerEvent,
-  atLeastHaVersion,
   computeDomain,
   DOMAINS_TOGGLE,
   handleAction,
@@ -455,12 +454,7 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
       !primary &&
       !secondary;
 
-    const { haVersion } = this.hass.connection;
-    const supportTileIconHandlerOptions = atLeastHaVersion(haVersion, 2026, 2);
-    const supportFixedInfoHeight = atLeastHaVersion(haVersion, 2026, 8);
-
     const fixedInfoHeight =
-      supportFixedInfoHeight &&
       this.layout === "grid" &&
       this._config.grid_options?.rows !== "auto";
 
@@ -513,25 +507,8 @@ export class MosaicTessera extends LitElement implements LovelaceCard {
                       ${icon || picture
                         ? html`
                             <ha-tile-icon
-                              role=${ifDefined(
-                                !supportTileIconHandlerOptions &&
-                                  this._hasIconAction
-                                  ? "button"
-                                  : undefined
-                              )}
-                              tabindex=${ifDefined(
-                                !supportTileIconHandlerOptions &&
-                                  this._hasIconAction
-                                  ? "0"
-                                  : undefined
-                              )}
                               @action=${this._handleIconAction}
-                              .actionHandlerOptions=${supportTileIconHandlerOptions
-                                ? iconActionHandlerOptions
-                                : undefined}
-                              .actionHandler=${!supportTileIconHandlerOptions
-                                ? actionHandler(iconActionHandlerOptions)
-                                : undefined}
+                              .actionHandlerOptions=${iconActionHandlerOptions}
                               .interactive=${this._hasIconAction}
                               .imageUrl=${picture
                                 ? this.hass.hassUrl(picture)
