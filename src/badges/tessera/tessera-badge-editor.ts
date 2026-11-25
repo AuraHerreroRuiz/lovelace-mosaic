@@ -7,7 +7,7 @@ import {
   GENERIC_HELPERS,
   GENERIC_LABELS,
 } from "../../ha/components/ha-form/generic-fields";
-import { HaFormSchema } from "../../utils/form/ha-form";
+import { HaFormSchema } from "../../ha/components/ha-form/types";
 import { loadHaComponents } from "../../utils/loader";
 import {
   TesseraBadgeConfig,
@@ -15,7 +15,7 @@ import {
 } from "./tessera-badge-config";
 import { BADGE_EDITOR_NAME } from "./const";
 
-export const TEMPLATE_BADGE_LABELS = ["label", "content"];
+export const TEMPLATE_BADGE_LABELS = ["area", "label", "content"];
 
 export const TEMPLATE_BADGE_HELPERS = ["area", "entity"];
 
@@ -120,7 +120,7 @@ export class MosaicTesseraBadgeEditor
     if (GENERIC_HELPERS.includes(schema.name)) {
       return customLocalize(`editor.card.generic.${schema.name}_helper`);
     }
-    if (TEMPLATE_BADGE_LABELS.includes(schema.name)) {
+    if (TEMPLATE_BADGE_HELPERS.includes(schema.name)) {
       return customLocalize(`editor.card.tessera.${schema.name}_helper`);
     }
     return undefined;
