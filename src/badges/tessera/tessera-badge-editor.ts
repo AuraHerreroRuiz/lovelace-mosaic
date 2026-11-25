@@ -38,7 +38,9 @@ const SCHEMA = [
     schema: [
       { name: "label", selector: { template: {} } },
       { name: "content", selector: { template: {} } },
+      { name: "", type: "divider" },
       { name: "color", selector: { template: {} } },
+      { name: "", type: "divider" },
       { name: "icon", selector: { template: {} } },
       { name: "picture", selector: { template: {} } },
     ],
