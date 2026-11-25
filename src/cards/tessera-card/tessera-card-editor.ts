@@ -118,7 +118,9 @@ export class MosaicTesseraCardEditor
           schema: [
             { name: "primary", selector: { template: {} } },
             { name: "secondary", selector: { template: {} } },
+            { name: "", type: "divider" },
             { name: "color", selector: { template: {} } },
+            { name: "", type: "divider" },
             { name: "icon", selector: { template: {} } },
             { name: "picture", selector: { template: {} } },
           ],
@@ -284,6 +286,8 @@ export class MosaicTesseraCardEditor
             },
           },
         },
+        { name: "", type: "divider" },
+        { name: "features", type: "constant" },
       ] as const satisfies readonly HaFormSchema[]
   );
 
