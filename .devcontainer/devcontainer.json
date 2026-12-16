@@ -27,8 +27,9 @@
         "esbenp.prettier-vscode",
         "runem.lit-plugin",
         "yeion7.styled-global-variables-autocomplete",
-        "webpro.vscode-knip"
-        "streetsidesoftware.code-spell-checker"
+        "webpro.vscode-knip",
+        "streetsidesoftware.code-spell-checker",
+        "DavidAnson.vscode-markdownlint"
       ],
       "settings": {
         "files.eol": "\n",
