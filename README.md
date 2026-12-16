@@ -10,7 +10,13 @@ Mosaic is a collection of cards meant to fit in with [Tile cards](https://www.ho
 
 ## Installation
 
-To install Mosaic, the repository has to be added in the marketplace.
+Use the following link:
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=AuraHerreroRuiz&repository=lovelace-mosaic&category=plugin)
+
+### Manually
+
+To install Mosaic manually, the repository has to be added in the marketplace.
 
 1. Open the marketplace in Home Assistant
 2. "Add from link" and paste `https://github.com/AuraHerreroRuiz/lovelace-mosaic`
